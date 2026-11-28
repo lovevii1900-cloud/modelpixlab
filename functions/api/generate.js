@@ -106,6 +106,29 @@ export async function onRequestPost(context) {
     return json({ error: 'db_error' }, 500);
   }
 
+  // Atomically reserve 1 credit BEFORE calling the upstream: the balance check
+  // above and the deduction used to be separated by up to ~50s of polling, so
+  // concurrent requests could each pass the check and share a single credit.
+  // If the upstream fails, the credit is refunded below (refundCredit).
+  let reserved = false;
+  async function refundCredit() {
+    if (!reserved) return;
+    reserved = false;
+    try {
+      await db.prepare('UPDATE credits SET balance = balance + 1 WHERE user_id = ?').bind(userId).run();
+    } catch (e) { console.error('credit refund failed:', e.message); }
+  }
+  try {
+    const r = await db.prepare('UPDATE credits SET balance = balance - 1 WHERE user_id = ? AND balance > 0').bind(userId).run();
+    if (!r.meta || r.meta.changes === 0) {
+      const cred2 = await db.prepare('SELECT balance FROM credits WHERE user_id = ?').bind(userId).first();
+      return json({ error: 'out_of_credits', balance: cred2 ? cred2.balance : 0 }, 402);
+    }
+    reserved = true;
+  } catch {
+    return json({ error: 'db_error' }, 500);
+  }
+
   const base = (env.IMAGE_API_BASE || env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
   const isApimart = /apimart/i.test(base) || env.IMAGE_ASYNC === '1';
   const authHeaders = { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' };
@@ -127,10 +150,12 @@ export async function onRequestPost(context) {
         method: 'POST', headers: authHeaders, body: JSON.stringify(submitBody),
       }, SUBMIT_TIMEOUT_MS);
     } catch {
+      await refundCredit();
       return json({ error: 'upstream_timeout', stage: 'submit' }, 504);
     }
     if (!submit.ok) {
       const detail = await submit.text().catch(() => '');
+      await refundCredit();
       return json({ error: 'upstream_error', status: submit.status, detail: detail.slice(0, 300) }, 502);
     }
     const submitData = await submit.json().catch(() => null);
@@ -141,7 +166,7 @@ export async function onRequestPost(context) {
 
     // Some relays still answer synchronously with an image — accept that too.
     image = extractImage(submitData);
-    if (!image && !taskId) return json({ error: 'no_image_returned', detail: 'submit returned neither image nor task_id' }, 502);
+    if (!image && !taskId) { await refundCredit(); return json({ error: 'no_image_returned', detail: 'submit returned neither image nor task_id' }, 502); }
 
     if (!image && taskId) {
       const deadline = Date.now() + POLL_TIMEOUT_MS;
@@ -160,10 +185,11 @@ export async function onRequestPost(context) {
         const status = pollData && pollData.data && pollData.data.status;
         if (status === 'failed') {
           const msg = (pollData.data.error && pollData.data.error.message) || 'upstream task failed';
+          await refundCredit();
           return json({ error: 'upstream_error', detail: String(msg).slice(0, 300), task_id: taskId }, 502);
         }
       }
-      if (!image) return json({ error: 'task_pending', task_id: taskId }, 504);
+      if (!image) { await refundCredit(); return json({ error: 'task_pending', task_id: taskId }, 504); }
     }
   } else {
     // --- Synchronous path (official OpenAI-style) ---
@@ -174,28 +200,27 @@ export async function onRequestPost(context) {
         body: JSON.stringify({ model: modelId, prompt, size: body.size || '1024x1024', n: 1 }),
       }, SUBMIT_TIMEOUT_MS);
     } catch {
+      await refundCredit();
       return json({ error: 'upstream_timeout', stage: 'submit' }, 504);
     }
     if (!upstream.ok) {
       const detail = await upstream.text().catch(() => '');
+      await refundCredit();
       return json({ error: 'upstream_error', status: upstream.status, detail: detail.slice(0, 300) }, 502);
     }
     const data = await upstream.json().catch(() => null);
     image = extractImage(data);
-    if (!image) return json({ error: 'no_image_returned' }, 502);
+    if (!image) { await refundCredit(); return json({ error: 'no_image_returned' }, 502); }
   }
 
-  // Deduct 1 credit + record the generation (only on success)
+  // Credit was already reserved before generation; only record the generation now.
   try {
-    await db.batch([
-      db.prepare('UPDATE credits SET balance = balance - 1 WHERE user_id = ? AND balance > 0').bind(userId),
-      db.prepare('INSERT INTO generations (id, user_id, prompt, image_url, cost_credits, created_at) VALUES (?, ?, ?, ?, 1, ?)')
-        .bind(
-          Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b => b.toString(16).padStart(2, '0')).join(''),
-          userId, prompt.slice(0, 500), image, Math.floor(Date.now() / 1000)
-        ),
-    ]);
-  } catch { /* credit bookkeeping must not fail the response */ }
+    await db.prepare('INSERT INTO generations (id, user_id, prompt, image_url, cost_credits, created_at) VALUES (?, ?, ?, ?, 1, ?)')
+      .bind(
+        Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b => b.toString(16).padStart(2, '0')).join(''),
+        userId, prompt.slice(0, 500), image, Math.floor(Date.now() / 1000)
+      ).run();
+  } catch { /* generation record-keeping must not fail the response */ }
 
   const headers = {
     'Content-Type': 'application/json',
