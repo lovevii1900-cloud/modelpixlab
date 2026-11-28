@@ -95,7 +95,7 @@ export async function onRequestGet(context) {
       await db.prepare('INSERT INTO credits (user_id, balance, granted_free) VALUES (?, ?, 1)')
         .bind(userId, FREE_GRANT).run();
       // New user — notify admin (don't await)
-      notifyNewUser(env, 'Google', name, emailVal);
+      notifyNewUser(env, 'Google', info.name, info.email);
     }
 
     // Create session
