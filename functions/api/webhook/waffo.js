@@ -165,26 +165,28 @@ export async function onRequestPost(context) {
 
     if (userId && credits > 0 && db) {
       try {
-        // Ensure credits row exists
-        await db.prepare(
-          'INSERT INTO credits (user_id, balance) VALUES (?, ?) ON CONFLICT(user_id) DO NOTHING'
-        ).bind(userId, 0).run();
-        await db.prepare(
-          'UPDATE credits SET balance = balance + ? WHERE user_id = ?'
-        ).bind(credits, userId).run();
-        // Record the purchase
-        await db.prepare(
-          'INSERT INTO purchases (id, user_id, waffo_order_id, event_type, credits, amount, currency, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-        ).bind(
-          deliveryId || `wh_${Date.now()}`,
-          userId,
-          data.orderId || '',
-          type,
-          credits,
-          data.chargedAmount || data.amount || 0,
-          data.currency || 'USD',
-          Date.now()
-        ).run();
+        // Grant + purchase record in one atomic batch: either both apply or
+        // neither does, so a retry after a failure can never double-grant.
+        await db.batch([
+          db.prepare(
+            'INSERT INTO credits (user_id, balance) VALUES (?, ?) ON CONFLICT(user_id) DO NOTHING'
+          ).bind(userId, 0),
+          db.prepare(
+            'UPDATE credits SET balance = balance + ? WHERE user_id = ?'
+          ).bind(credits, userId),
+          db.prepare(
+            'INSERT INTO purchases (id, user_id, waffo_order_id, event_type, credits, amount, currency, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+          ).bind(
+            deliveryId || `wh_${Date.now()}`,
+            userId,
+            data.orderId || '',
+            type,
+            credits,
+            data.chargedAmount || data.amount || 0,
+            data.currency || 'USD',
+            Date.now()
+          ),
+        ]);
         console.log(`Waffo: granted ${credits} credits to user ${userId} (${type})`);
         // Notify admin of payment (fire-and-forget)
         notifyPayment(env, {
@@ -197,7 +199,15 @@ export async function onRequestPost(context) {
         });
       } catch (e) {
         console.error('Credit grant failed:', e.message);
-        return new Response('OK'); // ack anyway to avoid redelivery loop; investigate manually
+        // Do NOT ack: return 5xx so Waffo retries the delivery. Also drop the
+        // idempotency row recorded above, otherwise the retry would be
+        // dismissed as "already processed" without ever granting credits.
+        if (deliveryId) {
+          try {
+            await db.prepare('DELETE FROM webhook_events WHERE id = ?').bind(deliveryId).run();
+          } catch { /* best effort; the 5xx still triggers a retry */ }
+        }
+        return new Response('Credit grant failed', { status: 500 });
       }
     } else {
       console.error('Waffo webhook: missing userId/credits in metadata', JSON.stringify(meta).slice(0, 200));
