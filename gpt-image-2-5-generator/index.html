@@ -69,10 +69,10 @@
           --line2:#cbd3c0;
           --ink:#141714;
           --muted:#4a5648;
-          --faint:#7a8776;
-          --accent:#65a800;
+          --faint:#5b6659;
+          --accent:#3f6d00;--accent-on-dark:#7ac74f;
           --accent-ink:#ffffff;
-          --accent-dim:rgba(101,168,0,.09);
+          --accent-dim:rgba(63,109,0,.09);
         }
       }
       *{box-sizing:border-box}
@@ -86,7 +86,7 @@
       .bar{display:flex;align-items:center;gap:16px;height:62px}
       .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;white-space:nowrap;text-decoration:none}
       .brand-mark{width:34px;height:30px;flex:none;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;border-radius:8px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
-      .brand-mark i{color:var(--accent);font-style:normal}
+      .brand-mark i{color:var(--accent-on-dark);font-style:normal}
       .brand span em{color:var(--accent);font-style:normal}
       nav.main{display:flex;gap:6px;margin-left:18px}
       nav.main a{font-size:13.5px;color:var(--muted);text-decoration:none;padding:7px 11px;border-radius:999px}
@@ -162,7 +162,7 @@
       .seg button + button{border-left:1px solid var(--line)}
       .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
       .seg button strong{display:block;font-size:14px;line-height:1.1}
-      .seg button small{display:block;font-size:11px;opacity:.75;margin-top:3px}
+      .seg button small{display:block;font-size:11px;opacity:.9;margin-top:3px}
       .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
       select#size{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:13.5px}
       .format-note{font-size:12px;color:var(--faint);border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--bg);display:flex;align-items:center;justify-content:space-between}
@@ -297,7 +297,7 @@
       .auth-aside .brand-mark{background:var(--bg);color:var(--ink)}
       .auth-aside .brand-mark i{color:var(--accent)}
       .auth-aside h3{font-size:27px;line-height:1.05;letter-spacing:-.03em;margin:26px 0 10px;font-weight:900}
-      .auth-aside h3 .hl{color:var(--accent)}
+      .auth-aside h3 .hl{color:var(--accent-on-dark)}
       .auth-aside p{margin:0;font-size:13.5px;line-height:1.6;color:color-mix(in srgb,var(--bg) 72%,transparent)}
       .auth-perks{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
       .auth-perks li{display:flex;gap:10px;font-size:13.5px;line-height:1.5}
@@ -347,7 +347,7 @@
       .pay-aside .brand-mark{background:var(--bg);color:var(--ink)}
       .pay-aside .brand-mark i{color:var(--accent)}
       .pay-aside h3{font-size:25px;line-height:1.08;letter-spacing:-.03em;margin:26px 0 10px;font-weight:900}
-      .pay-aside h3 .hl{color:var(--accent)}
+      .pay-aside h3 .hl{color:var(--accent-on-dark)}
       .pay-aside p{margin:0;font-size:13.5px;line-height:1.6;color:color-mix(in srgb,var(--bg) 72%,transparent)}
       .balance-box{margin-top:26px;border:1px solid color-mix(in srgb,var(--bg) 22%,transparent);border-radius:14px;padding:16px;background:color-mix(in srgb,var(--bg) 8%,transparent)}
       .balance-box span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--bg) 60%,transparent)}

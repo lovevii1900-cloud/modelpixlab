@@ -59,9 +59,9 @@
       --bg-subtle: #EFECE6;
       --text-primary: #141413;
       --text-secondary: #575653;
-      --text-muted: #87857E;
+      --text-muted: #6b6963;
       --border-hairline: #DFDDD4;
-      --accent-signal: #D9381E;
+      --accent-signal: #b92c12;
       --accent-ok: #15803D;
       --accent-blue: #1D4ED8;
     }
@@ -727,7 +727,7 @@
           ctx.arc(ox + 15, oy - 10, 12, 0, Math.PI * 2);
           ctx.stroke();
 
-          ctx.fillStyle = '#D9381E';
+          ctx.fillStyle = '#b92c12';
           ctx.beginPath();
           ctx.arc(ox - 15, oy - 10, 4.5, 0, Math.PI * 2);
           ctx.arc(ox + 15, oy - 10, 4.5, 0, Math.PI * 2);
@@ -754,7 +754,7 @@
       const cellW = sw / cols;
       const cellH = sh / rows;
 
-      dCtx.strokeStyle = '#D9381E';
+      dCtx.strokeStyle = '#b92c12';
       dCtx.lineWidth = Math.max(2, Math.round(sw / 320));
       dCtx.setLineDash([6, 4]);
       for (let c = 1; c < cols; c++) {
