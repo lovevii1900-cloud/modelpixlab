@@ -60,6 +60,10 @@ export async function onRequestPost(context) {
   const prompt = (body.prompt || '').toString().trim().slice(0, 2000);
   if (!prompt) return json({ error: 'empty_prompt' }, 400);
 
+  // Optional remix attribution: id of the shared generation this prompt came from.
+  const sourceShareId = (/^[0-9a-f]{24}$/i.test((body.source_share_id || '').toString()))
+    ? body.source_share_id.toString().toLowerCase() : null;
+
   // Turnstile bot check — runs before the free quota is touched.
   // Skipped gracefully if TURNSTILE_SECRET_KEY isn't configured yet.
   const tsSecret = env.TURNSTILE_SECRET_KEY;
@@ -214,19 +218,69 @@ export async function onRequestPost(context) {
   }
 
   // Credit was already reserved before generation; only record the generation now.
+  const genId = Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b => b.toString(16).padStart(2, '0')).join('');
   try {
     await db.prepare('INSERT INTO generations (id, user_id, prompt, image_url, cost_credits, created_at) VALUES (?, ?, ?, ?, 1, ?)')
-      .bind(
-        Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b => b.toString(16).padStart(2, '0')).join(''),
-        userId, prompt.slice(0, 500), image, Math.floor(Date.now() / 1000)
-      ).run();
+      .bind(genId, userId, prompt.slice(0, 500), image, Math.floor(Date.now() / 1000))
+      .run();
   } catch { /* generation record-keeping must not fail the response */ }
+
+  // ---- Share-page support: persist the image bytes to R2 (best-effort) ----
+  // The share page serves images from R2 because the upstream URL may expire
+  // and base64 data URIs can't be served as a page image. If the R2 binding
+  // or the new columns aren't configured yet, this block degrades to a no-op
+  // and generation still succeeds — the share button reports that state.
+  if (env.IMAGES) {
+    try {
+      const bytes = await Promise.race([
+        imageToBytes(image),
+        new Promise((resolve) => setTimeout(() => resolve(null), 10000)),
+      ]);
+      if (bytes) {
+        const r2Key = 'generations/' + genId + '.png';
+        await env.IMAGES.put(r2Key, bytes.data, { httpMetadata: { contentType: bytes.type || 'image/png' } });
+        try {
+          await db.prepare('UPDATE generations SET image_r2_key = ? WHERE id = ?').bind(r2Key, genId).run();
+        } catch { /* image_r2_key column not added yet (dashboard step) */ }
+      }
+    } catch (e) { console.error('r2 persist failed:', e && e.message); }
+  }
+  // Remix attribution: a generation made from a shared prompt bumps the counter.
+  if (sourceShareId) {
+    try {
+      await db.prepare('UPDATE generations SET remix_count = remix_count + 1 WHERE id = ?').bind(sourceShareId).run();
+    } catch { /* remix_count column not added yet (dashboard step) */ }
+  }
 
   const headers = {
     'Content-Type': 'application/json',
     'Cache-Control': 'no-store',
   };
-  return new Response(JSON.stringify({ image }), { status: 200, headers });
+  return new Response(JSON.stringify({ image, id: genId }), { status: 200, headers });
+}
+
+// Turn the upstream image (data URI or http URL) into bytes for R2.
+// Returns { data: ArrayBuffer, type } or null when it can't be fetched.
+async function imageToBytes(image) {
+  if (!image || typeof image !== 'string') return null;
+  if (image.startsWith('data:')) {
+    const m = image.match(/^data:([^;,]+)?(;base64)?,(.*)$/s);
+    if (!m) return null;
+    try {
+      const bin = atob(m[3]);
+      const buf = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+      return { data: buf.buffer, type: m[1] || 'image/png' };
+    } catch { return null; }
+  }
+  if (/^https?:\/\//i.test(image)) {
+    try {
+      const r = await fetchWithTimeout(image, {}, 15000);
+      if (!r.ok) return null;
+      return { data: await r.arrayBuffer(), type: (r.headers.get('Content-Type') || 'image/png').split(';')[0].trim() };
+    } catch { return null; }
+  }
+  return null;
 }
 
 // Accepts both the OpenAI sync shape (data[0].url / b64_json) and the APIMart

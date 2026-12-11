@@ -193,6 +193,8 @@
       .stage-top strong{font-size:13px}
       .stage-top span{font-family:var(--mono);font-size:11px;color:var(--faint)}
       .stage-top .dl{margin-left:auto;display:none;text-decoration:none;font-size:13px;font-weight:700;color:var(--accent-ink);background:var(--accent);padding:8px 14px;border-radius:999px}
+      button.dl{font:inherit;border:0;cursor:pointer}
+      #shareBtn{margin-left:8px}
       .stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:420px;overflow:hidden;background:var(--bg)}
       .stage img.out{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;z-index:2}
       .stage .empty,.stage .working{position:relative;z-index:3;text-align:center;padding:24px;max-width:420px}
@@ -528,6 +530,7 @@
           <div class="stage-top">
             <span class="dot"></span><strong data-i18n="canvasT">Canvas</strong><span id="stageMetaTop">Flare · 4K · PNG</span>
             <a class="dl" id="dlBtn" href="/assets/gpt25-sample-3.jpg" download data-i18n="dlBtn">Download ↓</a>
+            <button class="dl" id="shareBtn" type="button" style="display:none" data-i18n="shareBtn">Share ↗</button>
           </div>
           <div class="stage" id="stage">
             <div class="empty" id="stageEmpty">
@@ -893,7 +896,7 @@
             sizeLbl:"Tamaño", sizeOpt1:"4K · 3840×2160", sizeOpt2:"Cuadrado · 2048×2048", sizeOpt3:"Vertical · 2160×3840", outputLbl:"Salida",
             genBtn:"<span>Generar</span><span>↗</span>", sketchTxt:"＋ Boceto / foto", sketchUp:"Subir",
             demonote:"Versión de vista previa: se muestran resultados de ejemplo. La versión final genera con GPT Image 2.5 en tiempo real.",
-            canvasT:"Lienzo", dlBtn:"Descargar ↓", emptyBig:"Tu imagen aparecerá aquí", emptyP:"Pulsa Generar: la mayoría de imágenes tardan segundos.",
+            canvasT:"Lienzo", dlBtn:"Descargar ↓",shareBtn:"Compartir ↗",  emptyBig:"Tu imagen aparecerá aquí", emptyP:"Pulsa Generar: la mayoría de imágenes tardan segundos.",
             pillFree:"Sin registro", pillSketch:"Boceto → Imagen", pillEdit:"Edición múltiple",
             exKicker:"Hecho con GPT Image 2.5", exH2:"Ejemplos del generador de imágenes con IA gratuito", exLead:"Resultados reales con los prompts exactos que los crearon. Toca «Usar este prompt» para probarlo tú mismo.", usePrompt:"Usar este prompt",
             howKicker:"Cómo funciona", howH2:"Cómo funciona el generador de imágenes con IA gratuito", howLead:"Regístrate gratis: 3 imágenes de regalo. Describe, elige, descarga.",
@@ -934,7 +937,7 @@
             sizeLbl:"Tamanho", sizeOpt1:"4K · 3840×2160", sizeOpt2:"Quadrado · 2048×2048", sizeOpt3:"Retrato · 2160×3840", outputLbl:"Saída",
             genBtn:"<span>Gerar</span><span>↗</span>", sketchTxt:"＋ Rascunho / foto", sketchUp:"Enviar",
             demonote:"Versão de pré-visualização: resultados de exemplo. A versão final gera com GPT Image 2.5 em tempo real.",
-            canvasT:"Tela", dlBtn:"Baixar ↓", emptyBig:"Sua imagem aparecerá aqui", emptyP:"Toque em Gerar — a maioria das imagens fica pronta em segundos.",
+            canvasT:"Tela", dlBtn:"Baixar ↓",shareBtn:"Compartilhar ↗",  emptyBig:"Sua imagem aparecerá aqui", emptyP:"Toque em Gerar — a maioria das imagens fica pronta em segundos.",
             pillFree:"Sem cadastro", pillSketch:"Rascunho → Imagem", pillEdit:"Edição em várias rodadas",
             exKicker:"Feito com GPT Image 2.5", exH2:"Exemplos do gerador de imagens com IA gratuito", exLead:"Resultados reais com os prompts exatos que os criaram. Toque em «Usar este prompt» para testar.", usePrompt:"Usar este prompt",
             howKicker:"Como funciona", howH2:"Como funciona o gerador de imagens com IA gratuito", howLead:"Cadastro grátis: 3 imagens por nossa conta. Descreva, escolha, baixe.",
@@ -975,7 +978,7 @@
             sizeLbl:"Größe", sizeOpt1:"4K · 3840×2160", sizeOpt2:"Quadrat · 2048×2048", sizeOpt3:"Hochformat · 2160×3840", outputLbl:"Ausgabe",
             genBtn:"<span>Generieren</span><span>↗</span>", sketchTxt:"＋ Skizze / Foto", sketchUp:"Hochladen",
             demonote:"Vorschau-Version: Beispielergebnisse. Die Live-Version generiert in Echtzeit mit GPT Image 2.5.",
-            canvasT:"Leinwand", dlBtn:"Herunterladen ↓", emptyBig:"Dein Bild erscheint hier", emptyP:"Auf „Generieren“ klicken — die meisten Bilder sind in Sekunden fertig.",
+            canvasT:"Leinwand", dlBtn:"Herunterladen ↓",shareBtn:"Teilen ↗",  emptyBig:"Dein Bild erscheint hier", emptyP:"Auf „Generieren“ klicken — die meisten Bilder sind in Sekunden fertig.",
             pillFree:"Keine Registrierung", pillSketch:"Skizze → Bild", pillEdit:"Mehrfache Bearbeitung",
             exKicker:"Erstellt mit GPT Image 2.5", exH2:"Beispiele für den kostenlosen KI-Bildgenerator", exLead:"Echte Beispielergebnisse mit den genauen Prompts. Tippe auf „Diesen Prompt verwenden“ und probiere es aus.", usePrompt:"Diesen Prompt verwenden",
             howKicker:"So funktioniert's", howH2:"So funktioniert der kostenlose KI-Bildgenerator", howLead:"Kostenlos anmelden – 3 Bilder gratis. Beschreiben, wählen, herunterladen.",
@@ -1016,7 +1019,7 @@
             sizeLbl:"Taille", sizeOpt1:"4K · 3840×2160", sizeOpt2:"Carré · 2048×2048", sizeOpt3:"Portrait · 2160×3840", outputLbl:"Sortie",
             genBtn:"<span>Générer</span><span>↗</span>", sketchTxt:"＋ Croquis / photo", sketchUp:"Importer",
             demonote:"Version d'aperçu : résultats d'exemple. La version finale génère avec GPT Image 2.5 en temps réel.",
-            canvasT:"Toile", dlBtn:"Télécharger ↓", emptyBig:"Votre image apparaîtra ici", emptyP:"Appuyez sur Générer — la plupart des images sont prêtes en quelques secondes.",
+            canvasT:"Toile", dlBtn:"Télécharger ↓",shareBtn:"Partager ↗",  emptyBig:"Votre image apparaîtra ici", emptyP:"Appuyez sur Générer — la plupart des images sont prêtes en quelques secondes.",
             pillFree:"Sans inscription", pillSketch:"Croquis → Image", pillEdit:"Retouches multiples",
             exKicker:"Créé avec GPT Image 2.5", exH2:"Exemples du générateur d'images IA gratuit", exLead:"De vrais exemples avec les prompts exacts qui les ont créés. Touchez « Utiliser ce prompt » pour essayer.", usePrompt:"Utiliser ce prompt",
             howKicker:"Comment ça marche", howH2:"Comment fonctionne le générateur d'images IA gratuit", howLead:"Inscription gratuite : 3 images offertes. Décrivez, choisissez, téléchargez.",
@@ -1057,7 +1060,7 @@
             sizeLbl:"サイズ", sizeOpt1:"4K · 3840×2160", sizeOpt2:"スクエア · 2048×2048", sizeOpt3:"ポートレート · 2160×3840", outputLbl:"出力",
             genBtn:"<span>生成する</span><span>↗</span>", sketchTxt:"＋ スケッチ / 写真", sketchUp:"アップロード",
             demonote:"プレビュー版：サンプル出力を表示しています。正式版ではGPT Image 2.5でリアルタイム生成します。",
-            canvasT:"キャンバス", dlBtn:"ダウンロード ↓", emptyBig:"生成した画像がここに表示されます", emptyP:"「生成する」を押すだけ。ほとんどの画像は数秒で完成します。",
+            canvasT:"キャンバス", dlBtn:"ダウンロード ↓",shareBtn:"共有 ↗",  emptyBig:"生成した画像がここに表示されます", emptyP:"「生成する」を押すだけ。ほとんどの画像は数秒で完成します。",
             pillFree:"登録不要", pillSketch:"スケッチ → 画像", pillEdit:"複数回の編集対応",
             exKicker:"GPT Image 2.5で作成", exH2:"無料AI画像生成のサンプル", exLead:"実際に使われたプロンプト付きのサンプル出力です。「このプロンプトを使う」をタップして試せます。", usePrompt:"このプロンプトを使う",
             howKicker:"使い方", howH2:"無料AI画像生成の仕組み", howLead:"無料登録で3枚プレゼント。入力して、選んで、ダウンロード。",
@@ -1098,7 +1101,7 @@
             sizeLbl:"크기", sizeOpt1:"4K · 3840×2160", sizeOpt2:"정사각 · 2048×2048", sizeOpt3:"세로 · 2160×3840", outputLbl:"출력",
             genBtn:"<span>생성하기</span><span>↗</span>", sketchTxt:"＋ 스케치 / 사진", sketchUp:"업로드",
             demonote:"미리보기 버전: 샘플 결과가 표시됩니다. 정식 버전에서는 GPT Image 2.5로 실시간 생성됩니다.",
-            canvasT:"캔버스", dlBtn:"다운로드 ↓", emptyBig:"생성된 이미지가 여기에 표시됩니다", emptyP:"생성하기를 누르세요 — 대부분의 이미지는 몇 초면 완성됩니다.",
+            canvasT:"캔버스", dlBtn:"다운로드 ↓",shareBtn:"공유 ↗",  emptyBig:"생성된 이미지가 여기에 표시됩니다", emptyP:"생성하기를 누르세요 — 대부분의 이미지는 몇 초면 완성됩니다.",
             pillFree:"가입 불필요", pillSketch:"스케치 → 이미지", pillEdit:"다중 편집",
             exKicker:"GPT Image 2.5로 제작", exH2:"무료 AI 이미지 생성 예시", exLead:"실제로 사용된 프롬프트와 함께 보는 샘플 결과물입니다. '이 프롬프트 사용'을 눌러 직접 해보세요.", usePrompt:"이 프롬프트 사용",
             howKicker:"사용 방법", howH2:"무료 AI 이미지 생성 작동 방식", howLead:"무료 가입 시 3장 제공. 설명하고, 고르고, 다운로드하세요.",
@@ -1127,23 +1130,23 @@
             sumCreditsL:"크레딧", sumCycleL:"결제 주기", sumTotalL:"합계", payFine:"디자인 미리보기 — 실제 결제가 처리되거나 청구되지 않습니다."
           },
           zh: {
-            navCreate:'创作', navExamples:'示例', navModels:'模型', navFeatures:'功能', navFaq:'常见问题', topUp:'充值', signIn:'登录', startFree:'免费开始', eyebrow:'<i></i> GPT Image 2.5 · 浏览器里直接用', h1:"让图片<br /><span class='thin'>以思考的</span><br /><span class='hl'>速度生成。</span>", cnTitle:'GPT Image 2.5 生成器 · 免费在线 AI 图片创作', heroP:'OpenAI 最新的图片模型，做成一个真正顺手的创作空间。描述它、画出它、修改它 —— 重要的细节一个都不丢。', statFast:'更快', statMax:'最高输出', statFree:'免费图片', panelHead:'创作控制台', promptLbl:'提示词', promptPh:'黄昏时分雨中的东京街道，霓虹灯倒映在湿漉漉的路面上……', tryLbl:'试试这些起点', chipProduct:'产品图', chipCharacter:'角色图', chipFood:'美食俯拍', modelLbl:'模型', flareSmall:'快速出稿', sunSmall:'精修保真', sizeLbl:'尺寸', sizeOpt1:'4K · 3840×2160', sizeOpt2:'方形 · 2048×2048', sizeOpt3:'竖版 · 2160×3840', outputLbl:'输出', genBtn:'<span>生成</span><span>↗</span>', sketchTxt:'＋ 草图 / 照片', sketchUp:'上传', demonote:'当前为预览版，展示示例出图；正式版将实时调用 GPT Image 2.5 生成。', canvasT:'画布', dlBtn:'下载 ↓', emptyBig:'你的图片会出现在这里', emptyP:'点「生成」就行，大多数图片几秒就好。', pillFree:'注册送 3 张', pillSketch:'草图 → 成图', pillEdit:'多轮编辑', exKicker:'GPT Image 2.5 出图', exH2:'免费 AI 图片生成示例', exLead:'真实示例出图，附上生成它们的原提示词。点「用这个提示词」就能自己试。', usePrompt:'用这个提示词', howKicker:'怎么用', howH2:'免费 AI 图片生成怎么用', howLead:'免费注册，送 3 张图。描述、选择、下载。', step1H:'描述 —— 或者画出来', step1P:'写一句提示词，或者随手画张草图，让模型帮你完成。', step2H:'选模型', step2P:'要速度选 Flare，细节最重要选 Sunburst。', step3H:'最高 4K 下载', step3P:'PNG、JPEG 或 WebP，下载就能用。', modKicker:'Flare vs Sunburst', modH2:'免费 AI 图片生成该选哪个模型？', modLead:'同一个提示词，两个引擎。Flare 出稿快；Sunburst 慢一点，但细节保得更稳。', flareTag:'快速版', flareName:'Flare 快速出稿', flareDesc:'日常生成、快速草稿、大量变体。', sunTag:'精修版', sunName:'Sunburst 细节保真', sunDesc:'精细活、改真实照片、产品图。', featKicker:'为什么选 GPT Image 2.5', featH2:'功能亮点', f1H:'快速出图', f1P:'等得少，试得多，最后选得更好。', f2H:'草图变图', f2P:'画好版式，描述风格，直接出成品图。', f3H:'改哪儿保哪儿', f3P:'只改一处，其余不动。多轮编辑保住人脸、产品和细节。', f4H:'最高 4K', f4P:'清晰输出，印刷、海报、产品页都能用。', caseKicker:'适用场景', caseH2:'大家都拿它做什么', c1H:'产品图', c2H:'社交配图', c3H:'海报模板', c4H:'头像与角色', faqKicker:'常见问题', faqH2:'问题解答', q1:'GPT Image 2.5 是什么？', q2:'这个生成器免费吗？', q3:'Flare 和 Sunburst 选哪个？', q4:'能改我已有的照片吗？', q5:'能下载多高清？', q6:'需要 OpenAI 或 ChatGPT 账号吗？', ctaH2:'现在就做第一张图', ctaP:'新账号免费送 3 张图，无需信用卡。', ctaBtn:'免费开始 →', tabRegister:'注册', tabSignin:'登录', authTitle:'免费注册', authSub:'20 秒搞定，不需要信用卡。', googleTxt:'使用 Google 继续', orTxt:'或用邮箱', nameLbl:'昵称', emailLbl:'邮箱', pwLbl:'密码', authSubmitB:'免费注册 ↗', authFine:'当前为注册页设计稿，不会真的发送或保存任何信息，正式版上线后启用账号系统。', balLbl:'当前余额', balNote:'注册送的 3 张免费图，不过期。', payTitle:'充值点数', paySub:'选套餐或一次性点数包，付款后立即到账。', tabPlans:'订阅套餐', tabPacks:'点数包', paySec:'支付方式', sumCreditsL:'点数', sumCycleL:'周期', sumTotalL:'应付', payFine:'当前为充值窗口设计稿，不会真实扣款；支付通道随站点上线接入。', pwPh:'至少 8 位'
+            navCreate:'创作', navExamples:'示例', navModels:'模型', navFeatures:'功能', navFaq:'常见问题', topUp:'充值', signIn:'登录', startFree:'免费开始', eyebrow:'<i></i> GPT Image 2.5 · 浏览器里直接用', h1:"让图片<br /><span class='thin'>以思考的</span><br /><span class='hl'>速度生成。</span>", cnTitle:'GPT Image 2.5 生成器 · 免费在线 AI 图片创作', heroP:'OpenAI 最新的图片模型，做成一个真正顺手的创作空间。描述它、画出它、修改它 —— 重要的细节一个都不丢。', statFast:'更快', statMax:'最高输出', statFree:'免费图片', panelHead:'创作控制台', promptLbl:'提示词', promptPh:'黄昏时分雨中的东京街道，霓虹灯倒映在湿漉漉的路面上……', tryLbl:'试试这些起点', chipProduct:'产品图', chipCharacter:'角色图', chipFood:'美食俯拍', modelLbl:'模型', flareSmall:'快速出稿', sunSmall:'精修保真', sizeLbl:'尺寸', sizeOpt1:'4K · 3840×2160', sizeOpt2:'方形 · 2048×2048', sizeOpt3:'竖版 · 2160×3840', outputLbl:'输出', genBtn:'<span>生成</span><span>↗</span>', sketchTxt:'＋ 草图 / 照片', sketchUp:'上传', demonote:'当前为预览版，展示示例出图；正式版将实时调用 GPT Image 2.5 生成。', canvasT:'画布', dlBtn:'下载 ↓',shareBtn:'分享 ↗',  emptyBig:'你的图片会出现在这里', emptyP:'点「生成」就行，大多数图片几秒就好。', pillFree:'注册送 3 张', pillSketch:'草图 → 成图', pillEdit:'多轮编辑', exKicker:'GPT Image 2.5 出图', exH2:'免费 AI 图片生成示例', exLead:'真实示例出图，附上生成它们的原提示词。点「用这个提示词」就能自己试。', usePrompt:'用这个提示词', howKicker:'怎么用', howH2:'免费 AI 图片生成怎么用', howLead:'免费注册，送 3 张图。描述、选择、下载。', step1H:'描述 —— 或者画出来', step1P:'写一句提示词，或者随手画张草图，让模型帮你完成。', step2H:'选模型', step2P:'要速度选 Flare，细节最重要选 Sunburst。', step3H:'最高 4K 下载', step3P:'PNG、JPEG 或 WebP，下载就能用。', modKicker:'Flare vs Sunburst', modH2:'免费 AI 图片生成该选哪个模型？', modLead:'同一个提示词，两个引擎。Flare 出稿快；Sunburst 慢一点，但细节保得更稳。', flareTag:'快速版', flareName:'Flare 快速出稿', flareDesc:'日常生成、快速草稿、大量变体。', sunTag:'精修版', sunName:'Sunburst 细节保真', sunDesc:'精细活、改真实照片、产品图。', featKicker:'为什么选 GPT Image 2.5', featH2:'功能亮点', f1H:'快速出图', f1P:'等得少，试得多，最后选得更好。', f2H:'草图变图', f2P:'画好版式，描述风格，直接出成品图。', f3H:'改哪儿保哪儿', f3P:'只改一处，其余不动。多轮编辑保住人脸、产品和细节。', f4H:'最高 4K', f4P:'清晰输出，印刷、海报、产品页都能用。', caseKicker:'适用场景', caseH2:'大家都拿它做什么', c1H:'产品图', c2H:'社交配图', c3H:'海报模板', c4H:'头像与角色', faqKicker:'常见问题', faqH2:'问题解答', q1:'GPT Image 2.5 是什么？', q2:'这个生成器免费吗？', q3:'Flare 和 Sunburst 选哪个？', q4:'能改我已有的照片吗？', q5:'能下载多高清？', q6:'需要 OpenAI 或 ChatGPT 账号吗？', ctaH2:'现在就做第一张图', ctaP:'新账号免费送 3 张图，无需信用卡。', ctaBtn:'免费开始 →', tabRegister:'注册', tabSignin:'登录', authTitle:'免费注册', authSub:'20 秒搞定，不需要信用卡。', googleTxt:'使用 Google 继续', orTxt:'或用邮箱', nameLbl:'昵称', emailLbl:'邮箱', pwLbl:'密码', authSubmitB:'免费注册 ↗', authFine:'当前为注册页设计稿，不会真的发送或保存任何信息，正式版上线后启用账号系统。', balLbl:'当前余额', balNote:'注册送的 3 张免费图，不过期。', payTitle:'充值点数', paySub:'选套餐或一次性点数包，付款后立即到账。', tabPlans:'订阅套餐', tabPacks:'点数包', paySec:'支付方式', sumCreditsL:'点数', sumCycleL:'周期', sumTotalL:'应付', payFine:'当前为充值窗口设计稿，不会真实扣款；支付通道随站点上线接入。', pwPh:'至少 8 位'
           }
         };
         var DYN = {
-          en: { generate:"<span>Generate</span><span>↗</span>", generating:"<span>Generating…</span><span>•••</span>", working:"Generating with {m}…", sampleOut:"sample output", genError:"Generation failed — please try again.", verifyError:"Verification failed (code 403) — please try again.", limitError:"Free images used up (code 429).", timeoutError:"Verification timed out — please try again.", sketchAttached:"Sketch attached — describe the style, then Generate.", payNow:"Pay", processing:"Processing…", planWord:"Plan", packWord:"Pack", cycleMonthly:"Monthly", cycleOnce:"One-time",
+          en: { generate:"<span>Generate</span><span>↗</span>", generating:"<span>Generating…</span><span>•••</span>", working:"Generating with {m}…", sampleOut:"sample output", shareCopied:"Link copied ✓", shareErr:"Couldn't create the share link — try again.", shareNotReady:"Sharing is being switched on — try again in a bit.", genError:"Generation failed — please try again.", verifyError:"Verification failed (code 403) — please try again.", limitError:"Free images used up (code 429).", timeoutError:"Verification timed out — please try again.", sketchAttached:"Sketch attached — describe the style, then Generate.", payNow:"Pay", processing:"Processing…", planWord:"Plan", packWord:"Pack", cycleMonthly:"Monthly", cycleOnce:"One-time",
             aTitleCreate:"Create your free account", aTitleSignin:"Welcome back", aSubCreate:"Takes about 20 seconds. No credit card required.", aSubSignin:"Sign in to pick up your creations where you left off.", aBtnCreate:"<span>Create free account</span><span>↗</span>", aBtnSignin:"<span>Sign in</span><span>↗</span>", aAltCreate:"Already have an account? <button type='button' id='altSwitch'>Sign in</button>", aAltSignin:"New here? <button type='button' id='altSwitch'>Create an account</button>" },
-          es: { generate:"<span>Generar</span><span>↗</span>", generating:"<span>Generando…</span><span>•••</span>", working:"Generando con {m}…", sampleOut:"resultado de ejemplo", sketchAttached:"Boceto adjunto: describe el estilo y pulsa Generar.", payNow:"Pagar", processing:"Procesando…", planWord:"Plan", packWord:"Paquete", cycleMonthly:"Mensual", cycleOnce:"Pago único",
+          es: { generate:"<span>Generar</span><span>↗</span>", generating:"<span>Generando…</span><span>•••</span>", working:"Generando con {m}…", sampleOut:"resultado de ejemplo", shareCopied:"Enlace copiado ✓", shareErr:"No se pudo crear el enlace — inténtalo de nuevo.", shareNotReady:"La función de compartir se está activando — inténtalo en un momento.", sketchAttached:"Boceto adjunto: describe el estilo y pulsa Generar.", payNow:"Pagar", processing:"Procesando…", planWord:"Plan", packWord:"Paquete", cycleMonthly:"Mensual", cycleOnce:"Pago único",
             aTitleCreate:"Crea tu cuenta gratis", aTitleSignin:"Bienvenido de nuevo", aSubCreate:"Tarda unos 20 segundos. No necesitas tarjeta.", aSubSignin:"Inicia sesión para seguir con tus creaciones.", aBtnCreate:"<span>Crear cuenta gratis</span><span>↗</span>", aBtnSignin:"<span>Iniciar sesión</span><span>↗</span>", aAltCreate:"¿Ya tienes cuenta? <button type='button' id='altSwitch'>Iniciar sesión</button>", aAltSignin:"¿Nuevo aquí? <button type='button' id='altSwitch'>Crear una cuenta</button>" },
-          pt: { generate:"<span>Gerar</span><span>↗</span>", generating:"<span>Gerando…</span><span>•••</span>", working:"Gerando com {m}…", sampleOut:"resultado de exemplo", sketchAttached:"Rascunho anexado — descreva o estilo e toque em Gerar.", payNow:"Pagar", processing:"Processando…", planWord:"Plano", packWord:"Pacote", cycleMonthly:"Mensal", cycleOnce:"Pagamento único",
+          pt: { generate:"<span>Gerar</span><span>↗</span>", generating:"<span>Gerando…</span><span>•••</span>", working:"Gerando com {m}…", sampleOut:"resultado de exemplo", shareCopied:"Link copiado ✓", shareErr:"Não foi possível criar o link — tente novamente.", shareNotReady:"O compartilhamento está sendo ativado — tente daqui a pouco.", sketchAttached:"Rascunho anexado — descreva o estilo e toque em Gerar.", payNow:"Pagar", processing:"Processando…", planWord:"Plano", packWord:"Pacote", cycleMonthly:"Mensal", cycleOnce:"Pagamento único",
             aTitleCreate:"Crie sua conta grátis", aTitleSignin:"Bem-vindo de volta", aSubCreate:"Leva cerca de 20 segundos. Sem cartão de crédito.", aSubSignin:"Entre para continuar suas criações de onde parou.", aBtnCreate:"<span>Criar conta grátis</span><span>↗</span>", aBtnSignin:"<span>Entrar</span><span>↗</span>", aAltCreate:"Já tem uma conta? <button type='button' id='altSwitch'>Entrar</button>", aAltSignin:"Novo por aqui? <button type='button' id='altSwitch'>Criar uma conta</button>" },
-          de: { generate:"<span>Generieren</span><span>↗</span>", generating:"<span>Wird generiert…</span><span>•••</span>", working:"Wird mit {m} generiert…", sampleOut:"Beispielergebnis", sketchAttached:"Skizze angehängt — beschreibe den Stil und klicke auf Generieren.", payNow:"Bezahlen", processing:"Wird verarbeitet…", planWord:"Plan", packWord:"Paket", cycleMonthly:"Monatlich", cycleOnce:"Einmalig",
+          de: { generate:"<span>Generieren</span><span>↗</span>", generating:"<span>Wird generiert…</span><span>•••</span>", working:"Wird mit {m} generiert…", sampleOut:"Beispielergebnis", shareCopied:"Link kopiert ✓", shareErr:"Der Link konnte nicht erstellt werden — bitte erneut versuchen.", shareNotReady:"Teilen wird gerade aktiviert — bitte gleich erneut versuchen.", sketchAttached:"Skizze angehängt — beschreibe den Stil und klicke auf Generieren.", payNow:"Bezahlen", processing:"Wird verarbeitet…", planWord:"Plan", packWord:"Paket", cycleMonthly:"Monatlich", cycleOnce:"Einmalig",
             aTitleCreate:"Erstelle dein kostenloses Konto", aTitleSignin:"Willkommen zurück", aSubCreate:"Dauert etwa 20 Sekunden. Keine Kreditkarte nötig.", aSubSignin:"Melde dich an und mache dort weiter, wo du aufgehört hast.", aBtnCreate:"<span>Kostenloses Konto erstellen</span><span>↗</span>", aBtnSignin:"<span>Anmelden</span><span>↗</span>", aAltCreate:"Hast du schon ein Konto? <button type='button' id='altSwitch'>Anmelden</button>", aAltSignin:"Neu hier? <button type='button' id='altSwitch'>Konto erstellen</button>" },
-          fr: { generate:"<span>Générer</span><span>↗</span>", generating:"<span>Génération…</span><span>•••</span>", working:"Génération avec {m}…", sampleOut:"exemple de résultat", sketchAttached:"Croquis joint — décrivez le style, puis touchez Générer.", payNow:"Payer", processing:"Traitement…", planWord:"Abonnement", packWord:"Pack", cycleMonthly:"Mensuel", cycleOnce:"Paiement unique",
+          fr: { generate:"<span>Générer</span><span>↗</span>", generating:"<span>Génération…</span><span>•••</span>", working:"Génération avec {m}…", sampleOut:"exemple de résultat", shareCopied:"Lien copié ✓", shareErr:"Impossible de créer le lien — réessayez.", shareNotReady:"Le partage est en cours d’activation — réessayez dans un instant.", sketchAttached:"Croquis joint — décrivez le style, puis touchez Générer.", payNow:"Payer", processing:"Traitement…", planWord:"Abonnement", packWord:"Pack", cycleMonthly:"Mensuel", cycleOnce:"Paiement unique",
             aTitleCreate:"Créez votre compte gratuit", aTitleSignin:"Bon retour", aSubCreate:"Environ 20 secondes. Aucune carte bancaire requise.", aSubSignin:"Connectez-vous pour retrouver vos créations.", aBtnCreate:"<span>Créer un compte gratuit</span><span>↗</span>", aBtnSignin:"<span>Se connecter</span><span>↗</span>", aAltCreate:"Vous avez déjà un compte ? <button type='button' id='altSwitch'>Se connecter</button>", aAltSignin:"Nouveau ici ? <button type='button' id='altSwitch'>Créer un compte</button>" },
-          ja: { generate:"<span>生成する</span><span>↗</span>", generating:"<span>生成中…</span><span>•••</span>", working:"{m}で生成中…", sampleOut:"サンプル出力", sketchAttached:"スケッチを添付しました — スタイルを入力して「生成する」を押してください。", payNow:"支払う", processing:"処理中…", planWord:"プラン", packWord:"パック", cycleMonthly:"月額（自動更新）", cycleOnce:"単発",
+          ja: { generate:"<span>生成する</span><span>↗</span>", generating:"<span>生成中…</span><span>•••</span>", working:"{m}で生成中…", sampleOut:"サンプル出力", shareCopied:"リンクをコピーしました ✓", shareErr:"共有リンクを作成できませんでした — もう一度お試しください。", shareNotReady:"共有機能を有効化中です — しばらくしてからお試しください。", sketchAttached:"スケッチを添付しました — スタイルを入力して「生成する」を押してください。", payNow:"支払う", processing:"処理中…", planWord:"プラン", packWord:"パック", cycleMonthly:"月額（自動更新）", cycleOnce:"単発",
             aTitleCreate:"無料アカウントを作成", aTitleSignin:"おかえりなさい", aSubCreate:"約20秒で完了。クレジットカード不要。", aSubSignin:"ログインすると、前回の作品の続きから始められます。", aBtnCreate:"<span>無料アカウントを作成</span><span>↗</span>", aBtnSignin:"<span>ログイン</span><span>↗</span>", aAltCreate:"アカウントをお持ちですか？ <button type='button' id='altSwitch'>ログイン</button>", aAltSignin:"初めてですか？ <button type='button' id='altSwitch'>アカウントを作成</button>" },
-          ko: { generate:"<span>생성하기</span><span>↗</span>", generating:"<span>생성 중…</span><span>•••</span>", working:"{m}로 생성 중…", sampleOut:"샘플 결과", sketchAttached:"스케치가 첨부되었습니다 — 스타일을 설명하고 생성하기를 누르세요.", payNow:"결제", processing:"처리 중…", planWord:"요금제", packWord:"팩", cycleMonthly:"매월 자동 결제", cycleOnce:"일회성",
+          ko: { generate:"<span>생성하기</span><span>↗</span>", generating:"<span>생성 중…</span><span>•••</span>", working:"{m}로 생성 중…", sampleOut:"샘플 결과", shareCopied:"링크가 복사되었습니다 ✓", shareErr:"공유 링크를 만들 수 없습니다 — 다시 시도해 주세요.", shareNotReady:"공유 기능을 켜는 중입니다 — 잠시 후 다시 시도해 주세요.", sketchAttached:"스케치가 첨부되었습니다 — 스타일을 설명하고 생성하기를 누르세요.", payNow:"결제", processing:"처리 중…", planWord:"요금제", packWord:"팩", cycleMonthly:"매월 자동 결제", cycleOnce:"일회성",
             aTitleCreate:"무료 계정 만들기", aTitleSignin:"다시 오신 것을 환영합니다", aSubCreate:"약 20초면 됩니다. 신용카드가 필요 없습니다.", aSubSignin:"로그인하면 이전 작업을 이어서 할 수 있습니다.", aBtnCreate:"<span>무료 계정 만들기</span><span>↗</span>", aBtnSignin:"<span>로그인</span><span>↗</span>", aAltCreate:"이미 계정이 있으신가요? <button type='button' id='altSwitch'>로그인</button>", aAltSignin:"처음 오셨나요? <button type='button' id='altSwitch'>계정 만들기</button>" }
         };
         window.__mplLang = 'en';
@@ -1225,10 +1228,15 @@
         var stageMeta = document.getElementById('stageMeta');
         var stageMetaTop = document.getElementById('stageMetaTop');
         var dlBtn = document.getElementById('dlBtn');
+        var shareBtn = document.getElementById('shareBtn');
         var sketchFile = document.getElementById('sketchFile');
         var sketchPrev = document.getElementById('sketchPrev');
         var sketchHint = document.getElementById('sketchHint');
         var sketchPreviewWrap = document.getElementById('sketchPreviewWrap');
+
+        function ssGet(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
+        function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+        function ssDel(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
 
         var model = 'Flare';
         var samples = [
@@ -1307,6 +1315,7 @@
           stageImg.style.display = 'none';
           stageEmpty.style.display = 'none';
           dlBtn.style.display = 'none';
+          shareBtn.style.display = 'none';
           stageWork.style.display = 'block';
           workText.textContent = window.mplT('working', model);
         }
@@ -1315,7 +1324,7 @@
           fetch('/api/generate', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt: text || 'a creative AI image', model: 'GPT Image 2.5', size: sizeMap[sizeEl.value] || '1024x1024', turnstileToken: tsToken || '' })
+            body: JSON.stringify({ prompt: text || 'a creative AI image', model: 'GPT Image 2.5', size: sizeMap[sizeEl.value] || '1024x1024', turnstileToken: tsToken || '', source_share_id: ssGet('mpl_source_share') })
           }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
           .then(function (d) {
             if (!d || !d.image) throw new Error('no_image');
@@ -1325,6 +1334,8 @@
             syncMeta(window.mplT('sampleOut'));
             dlBtn.href = d.image;
             dlBtn.style.display = 'inline-block';
+            if (d.id) { window.mplLastGenId = d.id; shareBtn.style.display = 'inline-block'; }
+            else { window.mplLastGenId = null; shareBtn.style.display = 'none'; }
             genBtn.disabled = false;
             genBtn.innerHTML = window.mplT('generate');
             // Refresh credits after successful generation
@@ -1367,6 +1378,8 @@
         genBtn.addEventListener('click', function () {
           // Auth gate: must be signed in (Google) to generate
           if (!window.mplUser) {
+            // Preserve the prompt across the OAuth round-trip (?auth=ok wipes the query)
+            ssSet('mpl_pending_prompt', promptEl.value);
             window.openAuth('register');
             return;
           }
@@ -1386,6 +1399,7 @@
               syncMeta(window.mplT('sampleOut'));
               dlBtn.href = samples[idx].src;
               dlBtn.style.display = 'inline-block';
+              shareBtn.style.display = 'none';
               genBtn.disabled = false;
               genBtn.innerHTML = window.mplT('generate');
             }, 1100);
@@ -1419,6 +1433,65 @@
           };
           reader.readAsDataURL(f);
         });
+
+        // ---- Share page: Share button + ?prompt= / ?from_share= entry ----
+        shareBtn.addEventListener('click', function () {
+          var id = window.mplLastGenId;
+          if (!id || shareBtn.disabled) return;
+          shareBtn.disabled = true;
+          var origLabel = shareBtn.textContent;
+          function restore(msgKey, ms) {
+            shareBtn.textContent = msgKey ? window.mplT(msgKey) : origLabel;
+            setTimeout(function () { shareBtn.textContent = origLabel; shareBtn.disabled = false; }, ms || 2200);
+          }
+          function fallbackCopy(text) {
+            try {
+              var ta = document.createElement('textarea');
+              ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+              document.body.appendChild(ta); ta.select();
+              document.execCommand('copy'); document.body.removeChild(ta);
+            } catch (e) {}
+          }
+          fetch('/api/share', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: id, action: 'share' })
+          }).then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d }; }).catch(function () { return { status: r.status, d: null }; }); })
+          .then(function (res) {
+            if (res.status === 200 && res.d && res.d.url) {
+              var url = res.d.url;
+              var copied = function () { restore('shareCopied'); };
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(copied, function () { fallbackCopy(url); copied(); });
+              } else { fallbackCopy(url); copied(); }
+            } else if (res.status === 501) {
+              restore('shareNotReady', 3000);
+            } else {
+              restore('shareErr', 3000);
+            }
+          }).catch(function () { restore('shareErr', 3000); });
+        });
+
+        // Prefill the prompt when arriving from a share page (?prompt=...&from_share=<id>),
+        // or restore it after the Google OAuth round-trip (callback lands on ?auth=ok,
+        // which wipes the query string — the prompt survives in sessionStorage).
+        (function () {
+          function getParam(name) {
+            try {
+              var m = window.location.search.match(new RegExp('[?&]' + name + '=([^&]*)'));
+              return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+            } catch (e) { return ''; }
+          }
+          var fs = getParam('from_share');
+          if (fs && /^[0-9a-f]{24}$/i.test(fs)) ssSet('mpl_source_share', fs.toLowerCase());
+          var pending = ssGet('mpl_pending_prompt');
+          if (pending) { ssDel('mpl_pending_prompt'); promptEl.value = pending; }
+          else {
+            var qp = getParam('prompt');
+            if (qp) promptEl.value = qp.slice(0, 2000);
+          }
+        })();
+
         syncMeta();
       })();
     </script>

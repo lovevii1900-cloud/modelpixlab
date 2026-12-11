@@ -12,6 +12,12 @@
 /terms/*
   X-Robots-Tag: noindex, follow
 
+# Share pages are user content: keep them out of the search index
+/s/*
+  X-Robots-Tag: noindex, nofollow
+/img/*
+  X-Robots-Tag: noindex, nofollow
+
 # Baseline security headers
 /*
   X-Content-Type-Options: nosniff
