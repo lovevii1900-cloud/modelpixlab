@@ -17,8 +17,10 @@
 // (url may be an array or a string). Free generations are locked to 1K.
 
 const MODEL_MAP = {
-  'GPT Image 2.5': 'gpt-image-2.5',
-  'gpt-image-2.5': 'gpt-image-2.5',
+  'GPT Image 2.5': 'gpt-image-2.5-ext',
+  'gpt-image-2.5': 'gpt-image-2.5-ext',
+  'Nano Banana 3': 'nano-banana-3-ext',
+  'nano-banana-3': 'nano-banana-3-ext',
 };
 
 // (free quota is now per-account in D1, granted at signup)
@@ -87,7 +89,8 @@ export async function onRequestPost(context) {
     if (!tsOk) return json({ error: 'turnstile_failed' }, 403);
   }
 
-  const modelId = env.IMAGE_MODEL || MODEL_MAP[body.model] || 'gpt-image-2.5';
+  // Frontend's explicit model choice wins (e.g. Nano Banana 3 page); env is the default.
+  const modelId = MODEL_MAP[body.model] || env.IMAGE_MODEL || 'gpt-image-2.5-ext';
   const key = env.IMAGE_API_KEY || env.OPENAI_API_KEY_FREE || env.OPENAI_API_KEY;
   if (!key) return json({ error: 'api_not_configured' }, 503);
 

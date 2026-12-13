@@ -14,6 +14,13 @@ function rid() {
 }
 function nowSec() { return Math.floor(Date.now() / 1000); }
 
+// Only same-site lowercase paths may be used as the post-login return target.
+function safeNext(v) {
+  if (!v || typeof v !== 'string' || v.length > 200) return null;
+  if (!/^\/[a-z0-9\-/]*$/.test(v) || v.indexOf('//') !== -1) return null;
+  return v;
+}
+
 // Notify admin of new registration via Resend (fire-and-forget)
 async function notifyNewUser(env, provider, name, email) {
   const apiKey = env.RESEND_API_KEY;
@@ -105,9 +112,12 @@ export async function onRequestGet(context) {
       .bind(token, userId, exp).run();
 
     const headers = new Headers();
-    headers.set('Location', 'https://modelpixlab.com/?auth=ok');
+    const nm = cookie.match(/mpl_auth_next=(\/[a-z0-9\-/]*)/);
+    const next = safeNext(nm && nm[1]);
+    headers.set('Location', 'https://modelpixlab.com' + (next || '/') + '?auth=ok');
     headers.append('Set-Cookie', `mpl_session=${token}; Path=/; Max-Age=${SESSION_DAYS * 86400}; HttpOnly; Secure; SameSite=Lax`);
     headers.append('Set-Cookie', 'mpl_oauth_state=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax');
+    headers.append('Set-Cookie', 'mpl_auth_next=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax');
     return new Response(null, { status: 302, headers });
   } catch (e) {
     return fail('db_error');
