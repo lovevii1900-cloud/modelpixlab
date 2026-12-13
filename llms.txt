@@ -1,6 +1,6 @@
 # ModelPixLab
 
-> Free AI image generator online powered by GPT Image 2.5 (Flare & Sunburst) and Nano Banana 2. Generate, sketch-to-image, and edit up to 4K images in your browser — no subscription required, commercial use permitted, new accounts get 3 free images with no credit card required.
+> Free AI image generator online powered by GPT Image 2.5 (Flare & Sunburst), Nano Banana 3 and Nano Banana 2. Generate, sketch-to-image, and edit up to 4K images in your browser — no subscription required, commercial use permitted, new accounts get 3 free images with no credit card required.
 
 ModelPixLab is an independent browser-based AI image generation and photo editing workspace. Homepage: https://modelpixlab.com/
 
@@ -8,9 +8,21 @@ ModelPixLab is an independent browser-based AI image generation and photo editin
 
 - [Free AI Image Generator Online | ModelPixLab](https://modelpixlab.com/): Main workspace for GPT Image 2.5 (Flare fast drafts & Sunburst precision editing) and Nano Banana 2 up to 4K (3840x2160) in PNG, JPEG, and WebP.
 - [GPT Image 2.5 Generator - Free AI Image Creator Online](https://modelpixlab.com/gpt-image-2-5-generator/): Dedicated text-to-image and sketch-to-image generator powered by OpenAI's GPT Image 2.5 model.
+- [Nano Banana 3 Generator - Free AI Image Creator | ModelPixLab](https://modelpixlab.com/nano-banana-3-generator/): Google's newest image model (December 2026) — transparent-background PNGs, consistent characters, layered editing. New accounts get 3 free images.
 - [Nano Banana 2: Free AI Photo Editor | ModelPixLab](https://modelpixlab.com/nano-banana-2-generator/): AI photo editing, multi-round detail preservation, object removal, style transfer, and background replacement.
 - [Pricing - ModelPixLab](https://modelpixlab.com/pricing/): 3 free welcome images with no credit card required; pay-as-you-go credit packs (never expire) and monthly plans.
 - [How to Use ModelPixLab - AI Image Generator Guide](https://modelpixlab.com/how-to-use/): Step-by-step workflow for text-to-image, sketch-to-image, and multi-round photo editing.
+
+## Free Image Tools
+
+Free in-browser image tools. They run locally on the visitor's device — images are never uploaded, no sign-up, no watermark.
+
+- [Combine Images Online Free | ModelPixLab](https://modelpixlab.com/combine-images/): Merge photos side by side, stacked or in a grid with gap, background and corner controls; download PNG or JPG.
+- [Compress Image to 100KB Free | ModelPixLab](https://modelpixlab.com/compress-image-to-100kb/): Shrink images to 100KB (or 50–500KB / custom) for forms and uploads; JPEG quality is searched automatically.
+- [PNG to JPG Converter Free | ModelPixLab](https://modelpixlab.com/png-to-jpg/): Batch-convert PNG, JPG, WebP, GIF and BMP to JPG, PNG or WebP with quality control and transparency fill.
+- [Stitch Screenshots Together Free | ModelPixLab](https://modelpixlab.com/stitch-screenshots/): Join screenshots into one long image; overlapping parts and repeated bars are detected and removed automatically.
+- [Before and After Photo Maker Free | ModelPixLab](https://modelpixlab.com/before-and-after-maker/): Side-by-side or stacked before/after comparison photos with editable labels, divider and slider preview.
+- [Screenshot Beautifier Free | ModelPixLab](https://modelpixlab.com/screenshot-beautifier/): Frame a screenshot in a macOS-style window on a gradient background with padding and shadow; export a 2x PNG.
 
 ## Guides & Model Comparisons
 

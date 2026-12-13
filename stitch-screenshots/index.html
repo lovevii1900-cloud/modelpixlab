@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" type="image/png" href="/mp-icon.png" />
+<title>Stitch Screenshots Together Free Online | ModelPixLab</title>
+<meta name="description" content="Stitch screenshots into one long image. Overlapping parts and repeated top/bottom bars are detected and removed automatically. Free, private, runs in your browser." />
+<link rel="canonical" href="https://modelpixlab.com/stitch-screenshots/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ModelPixLab" />
+<meta property="og:title" content="Stitch Screenshots Together Free Online | ModelPixLab" />
+<meta property="og:description" content="Join chat or article screenshots into one long image, overlaps removed automatically. Free, no upload." />
+<meta property="og:url" content="https://modelpixlab.com/stitch-screenshots/" />
+<meta property="og:image" content="https://modelpixlab.com/assets/gpt25-sample-1.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://modelpixlab.com/assets/gpt25-sample-1.jpg" />
+<style>
+:root{
+  --bg:#f2f3ee;--bg2:#eceee6;--surface:#ffffff;--surface2:#f7f8f3;
+  --line:#dde2d6;--line2:#cbd3c0;--ink:#141714;--muted:#4a5648;--faint:#5b6659;
+  --accent:#3f6d00;--accent-on-dark:#7ac74f;--accent-ink:#ffffff;--accent-dim:rgba(63,109,0,.09);
+  --radius:18px;
+  --font:"Avenir Next","Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1400px;margin:0 auto;padding:0 20px}
+.bar{display:flex;align-items:center;gap:16px;height:62px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em;font-size:21px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.brand-mark{width:46px;height:40px;flex:none;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;border-radius:11px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+.brand-mark i{color:var(--accent-on-dark);font-style:normal}
+.brand span em{color:var(--accent);font-style:normal}
+nav.main{display:flex;gap:6px;margin-left:18px}
+nav.main a{font-size:13.5px;color:var(--muted);text-decoration:none;padding:7px 11px;border-radius:999px}
+nav.main a:hover{background:var(--surface);color:var(--ink)}
+.hcta{margin-left:auto;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 16px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.hcta b{width:7px;height:7px;background:var(--accent);border-radius:50%;display:inline-block;box-shadow:0 0 0 3px var(--accent-dim)}
+.ghost-btn{margin-left:auto;background:transparent;color:var(--muted);border:1px solid var(--line);font:inherit;font-size:13.5px;font-weight:600;padding:8px 15px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.ghost-btn:hover{color:var(--ink);border-color:var(--line2)}
+.ghost-btn + .hcta{margin-left:0}
+@media(max-width:900px){nav.main{display:none}}
+@media(max-width:560px){.brand{font-size:19px;gap:10px}.brand-mark{width:40px;height:35px;font-size:13px}.ghost-btn{display:none}.hcta{font-size:12.5px;padding:8px 12px}.bar{gap:10px}}
+.hero{padding:44px 0 8px}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;flex-wrap:wrap}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:6px 10px;border-radius:999px}
+.eyebrow i{width:6px;height:6px;background:var(--accent);border-radius:50%;display:block}
+.hero h1{font-size:clamp(36px,5.4vw,60px);line-height:.98;letter-spacing:-.04em;margin:16px 0 10px;font-weight:900;max-width:760px}
+.hero h1 .thin{font-weight:300;color:var(--muted)}
+.hero .sub{font-size:16px;color:var(--muted);font-weight:600;margin:0}
+.hero-side{max-width:430px;padding-top:42px}
+.hero-side p{margin:0;color:var(--muted);font-size:15px;line-height:1.65}
+.stats{display:flex;margin-top:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.stat{flex:1;padding:12px 14px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:18px;letter-spacing:-.03em;line-height:1}
+.stat span{font-size:11px;color:var(--faint);font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:900px){.hero-side{padding-top:0;max-width:100%}.hero-top{flex-direction:column}}
+.workspace{display:grid;grid-template-columns:420px 1fr;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface);margin-top:26px}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}}
+.panel{padding:22px;border-right:1px solid var(--line);display:flex;flex-direction:column;background:var(--surface)}
+@media(max-width:900px){.panel{border-right:0;border-bottom:1px solid var(--line)}}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.panel-head strong{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.panel-head span{font-family:var(--mono);font-size:11px;color:var(--faint);border:1px solid var(--line);padding:4px 8px;border-radius:999px}
+label.lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:18px 0 8px}
+label.lbl:first-of-type{margin-top:0}
+.drop{border:1.5px dashed var(--line2);border-radius:14px;padding:20px 16px;text-align:center;color:var(--muted);font-size:13.5px;background:var(--surface2);cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-dim)}
+.drop b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
+.drop input{display:none}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.seg button{flex:1;appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;padding:10px 6px;cursor:pointer}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:10px}
+.ctl label{font-size:13px;color:var(--muted);flex:0 0 118px}
+.ctl input[type=range]{flex:1;accent-color:var(--accent);min-width:0}
+.ctl .val{font-family:var(--mono);font-size:12px;color:var(--faint);flex:0 0 52px;text-align:right}
+.ctl input[type=color]{width:44px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:2px;cursor:pointer}
+select,.txtin{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:13.5px}
+select:focus,.txtin:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.gen{margin-top:18px;width:100%;background:var(--accent);color:var(--accent-ink);border:0;font:inherit;font-size:15px;font-weight:800;padding:14px 18px;border-radius:13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.gen:disabled{opacity:.45;cursor:not-allowed}
+.gen span:last-child{font-family:var(--mono);font-size:12px;font-weight:700;opacity:.75}
+.btn2{margin-top:10px;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);font:inherit;font-size:14px;font-weight:700;padding:12px 16px;border-radius:13px;cursor:pointer}
+.btn2:hover{border-color:var(--accent)}
+.btn2:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:12.5px;color:var(--faint);margin:12px 0 0;line-height:1.6}
+.err{font-size:13px;color:#b3261e;margin:12px 0 0;display:none}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:10px;margin-top:14px}
+.thumb{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2)}
+.thumb img{width:100%;height:64px;object-fit:cover;display:block}
+.thumb .nm{font-size:10.5px;color:var(--faint);padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(20,23,20,.75);color:#fff;font-size:13px;line-height:1;cursor:pointer}
+.filerow{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px;background:var(--surface2)}
+.filerow img{width:52px;height:52px;object-fit:cover;border-radius:8px;flex:none;background:var(--bg2)}
+.filerow .meta{flex:1;min-width:0;font-size:13px}
+.filerow .meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+.filerow .meta span{color:var(--muted)}
+.filerow .meta .ok{color:var(--accent);font-weight:700}
+.filerow button{flex:none;background:var(--ink);color:var(--bg);border:0;font:inherit;font-size:13px;font-weight:700;padding:9px 14px;border-radius:10px;cursor:pointer}
+.filerow button:disabled{opacity:.45;cursor:not-allowed}
+.filerow .mini{display:flex;gap:6px;flex:none}
+.filerow .mini button{background:var(--bg);color:var(--muted);border:1px solid var(--line);padding:6px 9px;font-size:12px}
+.stage{position:relative;display:flex;flex-direction:column;background:var(--bg2);min-height:420px}
+.stage-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13.5px}
+.stage-top .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:8px}
+.stage-top .dim{font-family:var(--mono);font-size:12px;color:var(--faint)}
+.stage-body{flex:1;display:grid;place-items:center;padding:22px;text-align:center;overflow:auto}
+.stage-body canvas{max-width:100%;height:auto;border-radius:8px;box-shadow:0 8px 30px rgba(20,23,20,.14)}
+.stage-empty{color:var(--faint);font-size:14px;max-width:360px}
+.stage-empty b{display:block;color:var(--muted);font-size:16px;margin-bottom:6px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;font-weight:700}
+.sec-head h2{margin:0;font-size:30px;letter-spacing:-.03em}
+.sec-head .lead{color:var(--muted);max-width:440px;margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.step{padding:22px;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step .n{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em}
+.step h3{margin:10px 0 6px;font-size:17px;letter-spacing:-.02em}
+.step p{margin:0;color:var(--muted);font-size:13.5px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}}
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:760px){.feats{grid-template-columns:1fr}}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.feat .num{font-family:var(--mono);font-size:11px;color:var(--accent)}
+.feat h3{margin:8px 0 6px;font-size:17px}
+.feat p{margin:0;color:var(--muted);font-size:13.5px}
+.models{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1000px){.models{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.models{grid-template-columns:1fr}}
+.mcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.mcard h3{margin:0;font-size:16.5px;letter-spacing:-.02em}
+.mcard p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tagrow{display:flex;gap:8px;align-items:center}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px;border:1px solid var(--line);color:var(--faint)}
+.tag.live{color:var(--accent-ink);background:var(--accent);border-color:var(--accent);font-weight:700}
+.mcard a.go{font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
+.mcard a.go:hover{color:var(--accent)}
+.ctaband{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:28px;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+.ctaband h2{margin:0 0 6px;font-size:24px;letter-spacing:-.02em}
+.ctaband p{margin:0;color:var(--muted);font-size:14px;max-width:560px}
+.ctaband .acts{display:flex;gap:10px;flex-wrap:wrap}
+.ctaband .acts a{text-decoration:none;font-weight:700;font-size:14px;padding:12px 18px;border-radius:12px;border:1px solid var(--line);color:var(--ink);background:var(--bg)}
+.ctaband .acts a.solid{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.faq{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;list-style:none;padding:17px 18px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--accent);flex:none;font-weight:800}
+.faq details[open] summary::after{content:"–"}
+.faq .a{padding:0 18px 18px;color:var(--muted);font-size:14px;max-width:780px}
+footer.site{padding:28px 0 42px;color:var(--faint)}
+footer.site .cols{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:center}
+footer.site a{color:var(--muted);text-decoration:none;font-size:13px}
+footer.site a:hover{color:var(--ink)}
+footer.site .fine{font-size:12px;margin-top:14px;line-height:1.6;text-align:center}
+.foot-contact{margin-top:14px;font-size:13px;color:var(--muted);text-align:center}
+.foot-contact a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.presets{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.presets button{height:38px;border-radius:10px;border:2px solid transparent;cursor:pointer;padding:0}
+.presets button[aria-pressed="true"]{border-color:var(--ink)}
+.toggle{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:13.5px;color:var(--muted)}
+.toggle input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.slot{border:1.5px dashed var(--line2);border-radius:14px;padding:14px;text-align:center;color:var(--muted);font-size:13px;background:var(--surface2);cursor:pointer}
+.slot:hover,.slot.over{border-color:var(--accent);background:var(--accent-dim)}
+.slot b{display:block;color:var(--ink);font-size:14px}
+.slot img{max-width:100%;max-height:130px;border-radius:8px;display:none;margin:0 auto}
+.slot.has img{display:block}
+.slot.has .hint{display:none}
+.slot input{display:none}
+.compare{position:relative;width:100%;max-width:860px;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgba(20,23,20,.16);background:var(--bg2)}
+.compare img{display:block;width:100%;height:100%;object-fit:cover}
+.compare .top{position:absolute;inset:0}
+.compare input[type=range]{position:absolute;left:0;right:0;bottom:14px;width:calc(100% - 32px);margin:0 16px;accent-color:var(--accent)}
+.compare .taglab{position:absolute;top:12px;background:rgba(20,23,20,.72);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Stitch Screenshots Together — ModelPixLab",
+   "url": "https://modelpixlab.com/stitch-screenshots/",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "Web",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "Stitch multiple screenshots into one long image with automatic overlap detection: repeated status bars and duplicated content are removed at each seam. Free, runs in your browser, screenshots are never uploaded."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How does automatic overlap removal work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The tool compares the bottom rows of one screenshot with the top rows of the next using grayscale row signatures. When it finds a stretch that matches closely, that duplicated stretch is trimmed once instead of appearing twice. The removed pixel count is shown for every seam."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if it removes too much or too little?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Check the per-seam pixel counts and the preview. If a seam is wrong, turn off \"Remove repeated parts\" to stack the screenshots as-is, or retake the pair with more overlap. Repeated patterns like identical chat bubbles are the usual cause."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do the screenshots need the same width?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Same width works best. If widths differ, images are scaled to the widest one before stacking, which can soften narrower pieces slightly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long can the final image be?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Browsers cap canvas height around 16,000–32,000 pixels depending on the device. The tool warns when your stack approaches that; splitting into two images is the fix."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I stitch a whole chat conversation?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes — that is the main use case. Screenshot while scrolling up through the chat, keeping a few messages of overlap between shots, then add the pieces oldest-first."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are my screenshots uploaded?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Everything runs in your browser. Your chats and documents never leave your device, and there is no sign-up or watermark."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap"><div class="bar">
+<a class="brand" href="/"><span class="brand-mark">M<i>P</i></span><span>Model<em>Pix</em>Lab</span></a>
+<nav class="main"><a href="/gpt-image-2-5-generator/">GPT Image 2.5</a><a href="/nano-banana-3-generator/">Nano Banana 3</a><a href="/nano-banana-2-generator/">Nano Banana 2</a><a href="/pricing/">Pricing</a><a href="/how-to-use/">How to use</a></nav>
+<a class="ghost-btn" href="/api/auth/login?next=/stitch-screenshots/">Sign in</a>
+<a class="hcta" href="#tool"><b></b>Start free</a>
+</div></div></header>
+<main>
+<div class="wrap">
+<section class="hero" id="tool">
+  <div class="hero-top">
+    <div>
+      <span class="eyebrow"><i></i>Free tool · No upload · No sign-up</span>
+      <h1>Stitch Screenshots <span class="thin">Together.</span></h1>
+      <p class="sub">One long image from a pile of screenshots — overlaps removed.</p>
+    </div>
+    <div class="hero-side">
+      <p>A long chat, article or settings page rarely fits one screenshot, and stacking the pieces naively repeats the status bar and half a message at every seam. Add your screenshots in order: this tool compares neighboring images row by row, finds where they overlap, and trims the duplicated part. Everything runs in your browser.</p>
+      <div class="stats"><div class="stat"><b>Free</b><span>No sign-up</span></div><div class="stat"><b>Auto</b><span>Overlap removal</span></div><div class="stat"><b>Local</b><span>Never uploaded</span></div></div>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="panel">
+      <div class="panel-head"><strong>Stitcher</strong><span>FREE · LOCAL</span></div>
+      <label class="drop" id="drop"><b>Add screenshots in order</b>Click to choose, drag &amp; drop, or paste with Ctrl+V<input type="file" id="file" accept="image/*" multiple /></label>
+      <div id="rows"></div>
+      <div class="toggle"><span>Remove repeated parts (auto-detect overlap)</span><input type="checkbox" id="dedupe" checked /></div>
+      <div id="seams" class="note"></div>
+      <button class="gen" id="dlPng" type="button" disabled><span>Download long PNG</span><span>↓</span></button>
+      <button class="btn2" id="dlJpg" type="button" disabled>Download JPG (smaller)</button>
+      <button class="btn2" id="clear" type="button" style="display:none">Clear all</button>
+      <p class="err" id="err"></p>
+      <p class="note">Tip: scroll a little less than a full screen between screenshots so neighbors overlap. Processed locally, never uploaded.</p>
+    </div>
+    <div class="stage">
+      <div class="stage-top"><span><span class="dot"></span>Preview</span><span class="dim" id="dim"></span></div>
+      <div class="stage-body">
+        <div class="stage-empty" id="empty"><b>Your long image will appear here</b><span>Add two or more screenshots, oldest first. Overlaps are detected and trimmed at each seam.</span></div>
+        <canvas id="cv" style="display:none"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how" style="padding:40px 0 8px">
+  <div class="sec-head"><div><p class="kicker">How it works</p><h2>Three steps to one long image</h2></div>
+  <p class="lead">Works best when screenshots come from the same phone or window at the same width, scrolled a little less than a full screen each time.</p></div>
+  <div class="steps"><div class="step"><div class="n">STEP 01</div><h3>Add screenshots in order</h3><p>Click, drag & drop, or paste with Ctrl+V — top piece first. Reorder with the ↑ ↓ buttons if a file landed out of place.</p></div><div class="step"><div class="n">STEP 02</div><h3>Check the seams</h3><p>Each seam reports how many pixels of overlap were detected and removed. Toggle "Remove repeated parts" off to compare, or on to trust the detection.</p></div><div class="step"><div class="n">STEP 03</div><h3>Download the long image</h3><p>Save one tall PNG, or JPG for a much smaller file that chat apps and docs accept happily.</p></div></div>
+</section>
+
+<section class="block" style="padding:40px 0 8px">
+  <div class="sec-head"><div><p class="kicker">Good to know</p><h2>How the stitching works</h2></div></div>
+  <div class="feats"><article class="feat"><div class="num">01</div><h3>Row-by-row overlap detection</h3><p>Each screenshot is reduced to grayscale row signatures. For every neighboring pair, the tool searches the bottom of the upper image for the top rows of the lower one and verifies the match across the whole overlap before trimming anything.</p></article><article class="feat"><div class="num">02</div><h3>You stay in control</h3><p>Detected overlap is shown per seam in pixels, the removal can be switched off, and pieces can be reordered or removed. If a seam looks wrong, you will see it in the preview before downloading.</p></article><article class="feat"><div class="num">03</div><h3>Honest limits</h3><p>Detection needs real overlap to find — scroll less than a full screen between shots. Animations, clocks and blinking cursors between captures can confuse a seam; identical-width screenshots from one device work best. Very tall results (over ~16,000px) may hit browser canvas limits.</p></article><article class="feat"><div class="num">04</div><h3>Private by design</h3><p>Chats and documents are exactly what you should not upload to a random site. Stitching runs locally in your browser; screenshots never leave your device.</p></article></div>
+</section>
+
+<section class="block" style="padding:40px 0 8px">
+  <div class="ctaband">
+    <div><h2>Need the picture itself, not just the edit?</h2>
+    <p>Create it with AI instead: new ModelPixLab accounts get <b>3 free images</b> — transparent-background PNGs with Nano Banana 3, or posters with accurate text on GPT Image 2.5. No credit card.</p></div>
+    <div class="acts"><a class="solid" href="/nano-banana-3-generator/">Try Nano Banana 3</a><a href="/gpt-image-2-5-generator/">Try GPT Image 2.5</a></div>
+  </div>
+</section>
+
+<section class="block" id="related" style="padding:40px 0 8px">
+  <div class="sec-head"><div><p class="kicker">More free tools</p><h2>Keep going on ModelPixLab</h2></div>
+  <p class="lead">Every tool below is free. The image tools run in your browser; the AI generators share one account and credit balance.</p></div>
+  <div class="models">
+    <article class="mcard"><div class="tagrow"><span class="tag live">Free tool</span></div><h3>Combine Images</h3><p>Merge photos side by side, stacked or in a grid, with gap and background controls.</p><a class="go" href="/combine-images/">Open tool →</a></article>
+    <article class="mcard"><div class="tagrow"><span class="tag live">Free tool</span></div><h3>Compress to 100KB</h3><p>Shrink an image to 100KB (or 50–500KB) for forms and uploads, quality tuned automatically.</p><a class="go" href="/compress-image-to-100kb/">Open tool →</a></article>
+    <article class="mcard"><div class="tagrow"><span class="tag live">Free tool</span></div><h3>PNG to JPG Converter</h3><p>Batch-convert PNG, JPG, WebP and GIF with quality control and transparency fill.</p><a class="go" href="/png-to-jpg/">Open tool →</a></article>
+    <article class="mcard"><div class="tagrow"><span class="tag live">Free tool</span></div><h3>Before & After Maker</h3><p>Side-by-side or stacked before/after photos with labels, divider and slider preview.</p><a class="go" href="/before-and-after-maker/">Open tool →</a></article>
+    <article class="mcard"><div class="tagrow"><span class="tag live">Free tool</span></div><h3>Screenshot Beautifier</h3><p>Put a screenshot in a window frame on a gradient background and export a 2x PNG.</p><a class="go" href="/screenshot-beautifier/">Open tool →</a></article>
+    <article class="mcard"><div class="tagrow"><span class="tag live">AI · Dec 2026</span></div><h3>Nano Banana 3 Generator</h3><p>Google's newest image model: transparent-background PNGs and consistent characters. 3 free images for new accounts.</p><a class="go" href="/nano-banana-3-generator/">Generate free →</a></article>
+    <article class="mcard"><div class="tagrow"><span class="tag live">AI</span></div><h3>GPT Image 2.5 Generator</h3><p>Create posters, covers and product shots from a sentence — especially strong when the image needs accurate text.</p><a class="go" href="/gpt-image-2-5-generator/">Generate free →</a></article>
+  </div>
+</section>
+
+<section class="block" id="faq" style="padding:40px 0 30px">
+  <div class="sec-head"><div><p class="kicker">FAQ</p><h2>Screenshot stitching FAQ</h2></div></div>
+  <div class="faq"><details><summary>How does automatic overlap removal work?</summary><div class="a">The tool compares the bottom rows of one screenshot with the top rows of the next using grayscale row signatures. When it finds a stretch that matches closely, that duplicated stretch is trimmed once instead of appearing twice. The removed pixel count is shown for every seam.</div></details><details><summary>What if it removes too much or too little?</summary><div class="a">Check the per-seam pixel counts and the preview. If a seam is wrong, turn off "Remove repeated parts" to stack the screenshots as-is, or retake the pair with more overlap. Repeated patterns like identical chat bubbles are the usual cause.</div></details><details><summary>Do the screenshots need the same width?</summary><div class="a">Same width works best. If widths differ, images are scaled to the widest one before stacking, which can soften narrower pieces slightly.</div></details><details><summary>How long can the final image be?</summary><div class="a">Browsers cap canvas height around 16,000–32,000 pixels depending on the device. The tool warns when your stack approaches that; splitting into two images is the fix.</div></details><details><summary>Can I stitch a whole chat conversation?</summary><div class="a">Yes — that is the main use case. Screenshot while scrolling up through the chat, keeping a few messages of overlap between shots, then add the pieces oldest-first. To frame the result nicely, try the <a href="/screenshot-beautifier/">screenshot beautifier</a>.</div></details><details><summary>Are my screenshots uploaded?</summary><div class="a">No. Everything runs in your browser. Your chats and documents never leave your device, and there is no sign-up or watermark.</div></details></div>
+</section>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="cols">
+<a class="brand" href="/" style="font-size:15px"><span class="brand-mark" style="width:30px;height:26px;font-size:10px">M<i>P</i></span><span>Model<em>Pix</em>Lab</span></a>
+<a href="/gpt-image-2-5-generator/">GPT Image 2.5 Generator</a>
+<a href="/nano-banana-3-generator/">Nano Banana 3 Generator</a>
+<a href="/nano-banana-2-generator/">Nano Banana 2 Generator</a>
+<a href="/pricing/">Pricing</a>
+<a href="/how-to-use/">How to use</a>
+</div>
+<div class="foot-contact">Free image tools: <a href="/combine-images/">Combine Images</a> · <a href="/compress-image-to-100kb/">Compress to 100KB</a> · <a href="/png-to-jpg/">PNG to JPG Converter</a> · <a href="/stitch-screenshots/">Stitch Screenshots</a> · <a href="/before-and-after-maker/">Before & After Maker</a> · <a href="/screenshot-beautifier/">Screenshot Beautifier</a></div>
+<div class="foot-contact"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/about/">About</a><br />Contact: <a href="mailto:support@modelpixlab.com">support@modelpixlab.com</a></div>
+<p class="fine">Free in-browser tool by ModelPixLab. Your screenshots are processed locally and never uploaded.</p>
+</div></footer>
+<script>
+(function(){
+
+function $(id){return document.getElementById(id)}
+function fmtBytes(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(2)+' MB'}
+function baseName(n){return (n||'image').replace(/\.[^.]+$/,'')||'image'}
+function loadFile(file){return new Promise(function(res,rej){var url=URL.createObjectURL(file);var img=new Image();img.onload=function(){res({file:file,url:url,img:img,w:img.naturalWidth,h:img.naturalHeight,name:file.name||'pasted-image.png',size:file.size})};img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('Could not read that image. Try a JPG, PNG or WebP file.'))};img.src=url})}
+function downloadBlob(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600)}
+function canvasBlob(canvas,type,q){return new Promise(function(res){canvas.toBlob(function(b){res(b)},type,q)})}
+function setupDrop(el,cb){['dragenter','dragover'].forEach(function(ev){el.addEventListener(ev,function(e){e.preventDefault();el.classList.add('over')})});['dragleave','drop'].forEach(function(ev){el.addEventListener(ev,function(e){e.preventDefault();el.classList.remove('over')})});el.addEventListener('drop',function(e){var fs=[].slice.call((e.dataTransfer&&e.dataTransfer.files)||[]).filter(function(f){return f.type.indexOf('image/')===0});if(fs.length)cb(fs)})}
+function setupPaste(cb){document.addEventListener('paste',function(e){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'))return;var items=(e.clipboardData||{}).items||[];var fs=[];for(var i=0;i<items.length;i++){if(items[i].type.indexOf('image/')===0){var f=items[i].getAsFile();if(f)fs.push(f)}}if(fs.length){e.preventDefault();cb(fs)}})}
+function segWire(id,cb){var box=$(id);if(!box)return;box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(box.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});cb(b.getAttribute('data-v'))})}
+function showErr(msg){var e=$('err');if(!e)return;if(msg){e.textContent=msg;e.style.display='block'}else{e.style.display='none'}}
+
+
+function detectOverlap(A,B){
+  var hA=A.length, hB=B.length;
+  if(!hA||!hB) return 0;
+  var W=A[0].length;
+  var maxK=Math.min(Math.floor(Math.min(hA,hB)*0.6),hA-1,hB-1);
+  var minK=12;
+  if(maxK<minK||hB<16) return 0;
+  function rowMAD(ra,rb){
+    var s=0;
+    for(var j=0;j<W;j+=2){ var d=ra[j]-rb[j]; s+=d<0?-d:d; }
+    return s/(W/2);
+  }
+  function fullScore(k){
+    var s=0,c=0;
+    for(var i=0;i<k;i+=2){ s+=rowMAD(A[hA-k+i],B[i]); c++; }
+    return c?s/c:999;
+  }
+  var anchor=8, cands=[];
+  for(var p=hA-maxK;p<=hA-minK;p++){
+    var s=0;
+    for(var i=0;i<anchor;i++) s+=rowMAD(A[p+i],B[i]);
+    if(s/anchor<8) cands.push(hA-p);
+    if(cands.length>60) break;
+  }
+  var bestK=0, bestS=1e9, k, fs, ci;
+  if(cands.length&&cands.length<=60){
+    for(ci=0;ci<cands.length;ci++){
+      k=cands[ci]; fs=fullScore(k);
+      if(fs<bestS||(fs===bestS&&k>bestK)){ bestS=fs; bestK=k; }
+    }
+  }else{
+    for(k=minK;k<=maxK;k++){
+      fs=fullScore(k);
+      if(fs<bestS){ bestS=fs; bestK=k; }
+    }
+  }
+  return bestS<12?bestK:0;
+}
+
+var items=[], overlaps=[];
+function signatures(img){
+  var W=64, H=img.naturalHeight;
+  var c=document.createElement('canvas'); c.width=W; c.height=H;
+  var x=c.getContext('2d',{willReadFrequently:true});
+  x.drawImage(img,0,0,W,H);
+  var d=x.getImageData(0,0,W,H).data;
+  var rows=new Array(H);
+  for(var y=0;y<H;y++){
+    var row=new Uint8Array(W), o=y*W*4;
+    for(var i=0;i<W;i++){ var p=o+i*4; row[i]=(d[p]*0.299+d[p+1]*0.587+d[p+2]*0.114)|0; }
+    rows[y]=row;
+  }
+  return rows;
+}
+function computeOverlaps(){
+  overlaps=[];
+  var dedupe=$('dedupe').checked;
+  for(var i=1;i<items.length;i++){
+    overlaps.push(dedupe?detectOverlap(items[i-1].sig,items[i].sig):0);
+  }
+}
+function renderRows(){
+  var box=$('rows'); box.innerHTML='';
+  items.forEach(function(it,i){
+    var row=document.createElement('div'); row.className='filerow';
+    var img=document.createElement('img'); img.src=it.url; img.alt='';
+    var meta=document.createElement('div'); meta.className='meta';
+    var b=document.createElement('b'); b.textContent=(i+1)+'. '+it.name;
+    var s=document.createElement('span'); s.textContent=it.w+'×'+it.h+' · '+fmtBytes(it.size);
+    meta.appendChild(b); meta.appendChild(s);
+    var mini=document.createElement('div'); mini.className='mini';
+    [['↑',-1],['↓',1],['×',0]].forEach(function(pair){
+      var btn=document.createElement('button'); btn.type='button'; btn.textContent=pair[0];
+      btn.addEventListener('click',function(){
+        if(pair[1]===0){ URL.revokeObjectURL(it.url); items.splice(i,1); }
+        else{
+          var j=i+pair[1];
+          if(j<0||j>=items.length) return;
+          var t=items[i]; items[i]=items[j]; items[j]=t;
+        }
+        refresh();
+      });
+      mini.appendChild(btn);
+    });
+    row.appendChild(img); row.appendChild(meta); row.appendChild(mini);
+    box.appendChild(row);
+  });
+  $('clear').style.display=items.length?'block':'none';
+}
+function render(){
+  var cv=$('cv'), empty=$('empty');
+  var ready=items.length>0;
+  $('dlPng').disabled=!ready; $('dlJpg').disabled=!ready;
+  if(!ready){ cv.style.display='none'; empty.style.display='block'; $('dim').textContent=''; $('seams').textContent=''; return; }
+  var W=Math.min(Math.max.apply(null,items.map(function(x){return x.w})),1600);
+  var scaled=items.map(function(it){ return {it:it,h:Math.round(it.h*W/it.w),ov:0}; });
+  var totalH=scaled[0].h;
+  for(var i=1;i<scaled.length;i++){
+    var ovPx=overlaps[i-1]||0;
+    var ovScaled=Math.round(ovPx*W/items[i].w);
+    ovScaled=Math.min(ovScaled,scaled[i].h-1,totalH-1);
+    if(ovScaled<0)ovScaled=0;
+    scaled[i].ov=ovScaled;
+    totalH+=scaled[i].h-ovScaled;
+  }
+  cv.width=W; cv.height=totalH;
+  var x=cv.getContext('2d');
+  x.fillStyle='#ffffff'; x.fillRect(0,0,W,totalH);
+  var y=0;
+  scaled.forEach(function(s,i){
+    if(i>0) y-=s.ov;
+    x.drawImage(s.it.img,0,y,W,s.h);
+    y+=s.h;
+  });
+  cv.style.display='block'; empty.style.display='none';
+  $('dim').textContent=W+' × '+totalH+' px';
+  var seamText=overlaps.map(function(ov,i){
+    return 'Seam '+(i+1)+' (image '+(i+1)+' → '+(i+2)+'): '+(ov>0?('overlap '+ov+'px removed'):'no overlap found');
+  }).join('<br />');
+  if(totalH>16000) seamText+=(seamText?'<br />':'')+'<b>Warning:</b> over 16,000px tall — some browsers may refuse to save this. Consider two shorter images.';
+  $('seams').innerHTML=seamText;
+}
+function refresh(){ computeOverlaps(); renderRows(); render(); }
+function addFiles(files){
+  showErr('');
+  Promise.all(files.map(loadFile)).then(function(loaded){
+    loaded.forEach(function(it){ it.sig=signatures(it.img); });
+    items=items.concat(loaded); refresh();
+  }).catch(function(e){ showErr(e.message); });
+}
+$('file').addEventListener('change',function(e){ if(e.target.files.length)addFiles([].slice.call(e.target.files)); e.target.value=''; });
+setupDrop($('drop'),addFiles);
+setupPaste(addFiles);
+$('dedupe').addEventListener('change',refresh);
+$('clear').addEventListener('click',function(){
+  items.forEach(function(it){URL.revokeObjectURL(it.url)}); items=[]; refresh();
+});
+$('dlPng').addEventListener('click',function(){
+  canvasBlob($('cv'),'image/png').then(function(b){ if(b)downloadBlob(b,'modelpixlab-stitched.png'); });
+});
+$('dlJpg').addEventListener('click',function(){
+  canvasBlob($('cv'),'image/jpeg',0.92).then(function(b){ if(b)downloadBlob(b,'modelpixlab-stitched.jpg'); });
+});
+
+})();
+</script>
+</body>
+</html>

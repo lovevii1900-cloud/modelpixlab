@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" type="image/png" href="/mp-icon.png" />
+<title>Before and After Photo Maker — Free | ModelPixLab</title>
+<meta name="description" content="Make before-and-after photos side by side or stacked, with editable labels and a divider. Interactive slider preview, PNG/JPG download. Free and private — images never leave your browser." />
+<link rel="canonical" href="https://modelpixlab.com/before-and-after-maker/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ModelPixLab" />
+<meta property="og:title" content="Before and After Photo Maker — Free | ModelPixLab" />
+<meta property="og:description" content="Side-by-side or stacked before/after photos with labels and divider. Slider preview, free, no upload." />
+<meta property="og:url" content="https://modelpixlab.com/before-and-after-maker/" />
+<meta property="og:image" content="https://modelpixlab.com/assets/gpt25-sample-1.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://modelpixlab.com/assets/gpt25-sample-1.jpg" />
+<style>
+:root{
+  --bg:#f2f3ee;--bg2:#eceee6;--surface:#ffffff;--surface2:#f7f8f3;
+  --line:#dde2d6;--line2:#cbd3c0;--ink:#141714;--muted:#4a5648;--faint:#5b6659;
+  --accent:#3f6d00;--accent-on-dark:#7ac74f;--accent-ink:#ffffff;--accent-dim:rgba(63,109,0,.09);
+  --radius:18px;
+  --font:"Avenir Next","Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1400px;margin:0 auto;padding:0 20px}
+.bar{display:flex;align-items:center;gap:16px;height:62px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em;font-size:21px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.brand-mark{width:46px;height:40px;flex:none;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;border-radius:11px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+.brand-mark i{color:var(--accent-on-dark);font-style:normal}
+.brand span em{color:var(--accent);font-style:normal}
+nav.main{display:flex;gap:6px;margin-left:18px}
+nav.main a{font-size:13.5px;color:var(--muted);text-decoration:none;padding:7px 11px;border-radius:999px}
+nav.main a:hover{background:var(--surface);color:var(--ink)}
+.hcta{margin-left:auto;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 16px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.hcta b{width:7px;height:7px;background:var(--accent);border-radius:50%;display:inline-block;box-shadow:0 0 0 3px var(--accent-dim)}
+.ghost-btn{margin-left:auto;background:transparent;color:var(--muted);border:1px solid var(--line);font:inherit;font-size:13.5px;font-weight:600;padding:8px 15px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.ghost-btn:hover{color:var(--ink);border-color:var(--line2)}
+.ghost-btn + .hcta{margin-left:0}
+@media(max-width:900px){nav.main{display:none}}
+@media(max-width:560px){.brand{font-size:19px;gap:10px}.brand-mark{width:40px;height:35px;font-size:13px}.ghost-btn{display:none}.hcta{font-size:12.5px;padding:8px 12px}.bar{gap:10px}}
+.hero{padding:44px 0 8px}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;flex-wrap:wrap}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:6px 10px;border-radius:999px}
+.eyebrow i{width:6px;height:6px;background:var(--accent);border-radius:50%;display:block}
+.hero h1{font-size:clamp(36px,5.4vw,60px);line-height:.98;letter-spacing:-.04em;margin:16px 0 10px;font-weight:900;max-width:760px}
+.hero h1 .thin{font-weight:300;color:var(--muted)}
+.hero .sub{font-size:16px;color:var(--muted);font-weight:600;margin:0}
+.hero-side{max-width:430px;padding-top:42px}
+.hero-side p{margin:0;color:var(--muted);font-size:15px;line-height:1.65}
+.stats{display:flex;margin-top:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.stat{flex:1;padding:12px 14px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:18px;letter-spacing:-.03em;line-height:1}
+.stat span{font-size:11px;color:var(--faint);font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:900px){.hero-side{padding-top:0;max-width:100%}.hero-top{flex-direction:column}}
+.workspace{display:grid;grid-template-columns:420px 1fr;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface);margin-top:26px}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}}
+.panel{padding:22px;border-right:1px solid var(--line);display:flex;flex-direction:column;background:var(--surface)}
+@media(max-width:900px){.panel{border-right:0;border-bottom:1px solid var(--line)}}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.panel-head strong{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.panel-head span{font-family:var(--mono);font-size:11px;color:var(--faint);border:1px solid var(--line);padding:4px 8px;border-radius:999px}
+label.lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:18px 0 8px}
+label.lbl:first-of-type{margin-top:0}
+.drop{border:1.5px dashed var(--line2);border-radius:14px;padding:20px 16px;text-align:center;color:var(--muted);font-size:13.5px;background:var(--surface2);cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-dim)}
+.drop b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
+.drop input{display:none}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.seg button{flex:1;appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;padding:10px 6px;cursor:pointer}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:10px}
+.ctl label{font-size:13px;color:var(--muted);flex:0 0 118px}
+.ctl input[type=range]{flex:1;accent-color:var(--accent);min-width:0}
+.ctl .val{font-family:var(--mono);font-size:12px;color:var(--faint);flex:0 0 52px;text-align:right}
+.ctl input[type=color]{width:44px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:2px;cursor:pointer}
+select,.txtin{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:13.5px}
+select:focus,.txtin:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.gen{margin-top:18px;width:100%;background:var(--accent);color:var(--accent-ink);border:0;font:inherit;font-size:15px;font-weight:800;padding:14px 18px;border-radius:13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.gen:disabled{opacity:.45;cursor:not-allowed}
+.gen span:last-child{font-family:var(--mono);font-size:12px;font-weight:700;opacity:.75}
+.btn2{margin-top:10px;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);font:inherit;font-size:14px;font-weight:700;padding:12px 16px;border-radius:13px;cursor:pointer}
+.btn2:hover{border-color:var(--accent)}
+.btn2:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:12.5px;color:var(--faint);margin:12px 0 0;line-height:1.6}
+.err{font-size:13px;color:#b3261e;margin:12px 0 0;display:none}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:10px;margin-top:14px}
+.thumb{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2)}
+.thumb img{width:100%;height:64px;object-fit:cover;display:block}
+.thumb .nm{font-size:10.5px;color:var(--faint);padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(20,23,20,.75);color:#fff;font-size:13px;line-height:1;cursor:pointer}
+.filerow{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px;background:var(--surface2)}
+.filerow img{width:52px;height:52px;object-fit:cover;border-radius:8px;flex:none;background:var(--bg2)}
+.filerow .meta{flex:1;min-width:0;font-size:13px}
+.filerow .meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+.filerow .meta span{color:var(--muted)}
+.filerow .meta .ok{color:var(--accent);font-weight:700}
+.filerow button{flex:none;background:var(--ink);color:var(--bg);border:0;font:inherit;font-size:13px;font-weight:700;padding:9px 14px;border-radius:10px;cursor:pointer}
+.filerow button:disabled{opacity:.45;cursor:not-allowed}
+.filerow .mini{display:flex;gap:6px;flex:none}
+.filerow .mini button{background:var(--bg);color:var(--muted);border:1px solid var(--line);padding:6px 9px;font-size:12px}
+.stage{position:relative;display:flex;flex-direction:column;background:var(--bg2);min-height:420px}
+.stage-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13.5px}
+.stage-top .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:8px}
+.stage-top .dim{font-family:var(--mono);font-size:12px;color:var(--faint)}
+.stage-body{flex:1;display:grid;place-items:center;padding:22px;text-align:center;overflow:auto}
+.stage-body canvas{max-width:100%;height:auto;border-radius:8px;box-shadow:0 8px 30px rgba(20,23,20,.14)}
+.stage-empty{color:var(--faint);font-size:14px;max-width:360px}
+.stage-empty b{display:block;color:var(--muted);font-size:16px;margin-bottom:6px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;font-weight:700}
+.sec-head h2{margin:0;font-size:30px;letter-spacing:-.03em}
+.sec-head .lead{color:var(--muted);max-width:440px;margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.step{padding:22px;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step .n{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em}
+.step h3{margin:10px 0 6px;font-size:17px;letter-spacing:-.02em}
+.step p{margin:0;color:var(--muted);font-size:13.5px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}}
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:760px){.feats{grid-template-columns:1fr}}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.feat .num{font-family:var(--mono);font-size:11px;color:var(--accent)}
+.feat h3{margin:8px 0 6px;font-size:17px}
+.feat p{margin:0;color:var(--muted);font-size:13.5px}
+.models{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1000px){.models{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.models{grid-template-columns:1fr}}
+.mcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.mcard h3{margin:0;font-size:16.5px;letter-spacing:-.02em}
+.mcard p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tagrow{display:flex;gap:8px;align-items:center}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px;border:1px solid var(--line);color:var(--faint)}
+.tag.live{color:var(--accent-ink);background:var(--accent);border-color:var(--accent);font-weight:700}
+.mcard a.go{font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
+.mcard a.go:hover{color:var(--accent)}
+.ctaband{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:28px;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+.ctaband h2{margin:0 0 6px;font-size:24px;letter-spacing:-.02em}
+.ctaband p{margin:0;color:var(--muted);font-size:14px;max-width:560px}
+.ctaband .acts{display:flex;gap:10px;flex-wrap:wrap}
+.ctaband .acts a{text-decoration:none;font-weight:700;font-size:14px;padding:12px 18px;border-radius:12px;border:1px solid var(--line);color:var(--ink);background:var(--bg)}
+.ctaband .acts a.solid{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.faq{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;list-style:none;padding:17px 18px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--accent);flex:none;font-weight:800}
+.faq details[open] summary::after{content:"–"}
+.faq .a{padding:0 18px 18px;color:var(--muted);font-size:14px;max-width:780px}
+footer.site{padding:28px 0 42px;color:var(--faint)}
+footer.site .cols{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:center}
+footer.site a{color:var(--muted);text-decoration:none;font-size:13px}
+footer.site a:hover{color:var(--ink)}
+footer.site .fine{font-size:12px;margin-top:14px;line-height:1.6;text-align:center}
+.foot-contact{margin-top:14px;font-size:13px;color:var(--muted);text-align:center}
+.foot-contact a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.presets{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.presets button{height:38px;border-radius:10px;border:2px solid transparent;cursor:pointer;padding:0}
+.presets button[aria-pressed="true"]{border-color:var(--ink)}
+.toggle{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:13.5px;color:var(--muted)}
+.toggle input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.slot{border:1.5px dashed var(--line2);border-radius:14px;padding:14px;text-align:center;color:var(--muted);font-size:13px;background:var(--surface2);cursor:pointer}
+.slot:hover,.slot.over{border-color:var(--accent);background:var(--accent-dim)}
+.slot b{display:block;color:var(--ink);font-size:14px}
+.slot img{max-width:100%;max-height:130px;border-radius:8px;display:none;margin:0 auto}
+.slot.has img{display:block}
+.slot.has .hint{display:none}
+.slot input{display:none}
+.compare{position:relative;width:100%;max-width:860px;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgba(20,23,20,.16);background:var(--bg2)}
+.compare img{display:block;width:100%;height:100%;object-fit:cover}
+.compare .top{position:absolute;inset:0}
+.compare input[type=range]{position:absolute;left:0;right:0;bottom:14px;width:calc(100% - 32px);margin:0 16px;accent-color:var(--accent)}
+.compare .taglab{position:absolute;top:12px;background:rgba(20,23,20,.72);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Before and After Photo Maker — ModelPixLab",
+   "url": "https://modelpixlab.com/before-and-after-maker/",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "Web",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "Create before-and-after comparison photos side by side or stacked, with editable labels, divider width and color, and an interactive slider preview. Download PNG or JPG. Free, runs in your browser, photos are never uploaded."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What if my two photos are different sizes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They are scaled to a common height (side by side) or width (stacked) without stretching, so aspect ratios stay true. The smaller photo is not upscaled beyond the match, which keeps both sharp."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I change the Before/After labels?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Type any text for each label and choose which corner they sit in. Clear a label to hide it entirely."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the slider included in the download?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No — the slider is a preview for checking alignment. The download is a single static PNG or JPG with both photos, divider and labels baked in."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Side by side or stacked?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Side by side reads best on desktop and in listings. Stacked fits phone feeds and stories, where vertical space is cheap and horizontal space is not."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I compare an original with an AI-edited version?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That is a perfect use. Generate or edit the second version with Nano Banana 3 or GPT Image 2.5 on ModelPixLab (3 free images for new accounts), then line the pair up here."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are my photos uploaded?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Both photos are processed on a canvas in your browser and never sent anywhere. No sign-up, no watermark."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap"><div class="bar">
+<a class="brand" href="/"><span class="brand-mark">M<i>P</i></span><span>Model<em>Pix</em>Lab</span></a>
+<nav class="main"><a href="/gpt-image-2-5-generator/">GPT Image 2.5</a><a href="/nano-banana-3-generator/">Nano Banana 3</a><a href="/nano-banana-2-generator/">Nano Banana 2</a><a href="/pricing/">Pricing</a><a href="/how-to-use/">How to use</a></nav>
+<a class="ghost-btn" href="/api/auth/login?next=/before-and-after-maker/">Sign in</a>
+<a class="hcta" href="#tool"><b></b>Start free</a>
+</div></div></header>
+<main>
+<div class="wrap">
+<section class="hero" id="tool">
+  <div class="hero-top">
+    <div>
+      <span class="eyebrow"><i></i>Free tool · No upload · No sign-up</span>
+      <h1>Before and After <span class="thin">Photo Maker.</span></h1>
+      <p class="sub">Line up the before and after, label them, download one image.</p>
+    </div>
+    <div class="hero-side">
+      <p>Renovations, fitness progress, photo edits, product fixes — before/after pairs only convince when they line up. Add both photos and this tool matches their heights (or widths, stacked), adds editable labels and a clean divider, and lets you drag a slider to compare before downloading. Your photos never leave your browser.</p>
+      <div class="stats"><div class="stat"><b>Free</b><span>No sign-up</span></div><div class="stat"><b>Slider</b><span>Live compare</span></div><div class="stat"><b>Local</b><span>Never uploaded</span></div></div>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="panel">
+      <div class="panel-head"><strong>Comparison</strong><span>FREE · LOCAL</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <label class="slot" id="slotBefore"><b>Before</b><span class="hint">Click, drop or paste</span><img id="imgBefore" alt="" /><input type="file" id="fileBefore" accept="image/*" /></label>
+        <label class="slot" id="slotAfter"><b>After</b><span class="hint">Click, drop or paste</span><img id="imgAfter" alt="" /><input type="file" id="fileAfter" accept="image/*" /></label>
+      </div>
+      <label class="lbl">Layout</label>
+      <div class="seg" id="layoutSeg">
+        <button type="button" data-v="side" aria-pressed="true">Side by side</button>
+        <button type="button" data-v="stack" aria-pressed="false">Stacked</button>
+      </div>
+      <label class="lbl" for="labelBefore">Labels</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <input class="txtin" type="text" id="labelBefore" value="Before" maxlength="24" aria-label="Before label" />
+        <input class="txtin" type="text" id="labelAfter" value="After" maxlength="24" aria-label="After label" />
+      </div>
+      <label class="lbl" for="labelPos">Label position</label>
+      <select id="labelPos">
+        <option value="tl">Top left</option>
+        <option value="tr">Top right</option>
+        <option value="bl">Bottom left</option>
+        <option value="br">Bottom right</option>
+      </select>
+      <div class="ctl"><label for="divider">Divider width</label><input type="range" id="divider" min="0" max="32" step="1" value="6" /><span class="val" id="dividerVal">6px</span></div>
+      <div class="ctl"><label for="divColor">Divider color</label><input type="color" id="divColor" value="#ffffff" /><span class="val" id="divColorVal">#ffffff</span></div>
+      <button class="btn2" id="sliderToggle" type="button" disabled>Slider preview</button>
+      <button class="gen" id="dl" type="button" disabled><span>Download comparison</span><span>↓</span></button>
+      <label class="lbl" for="fmt">Download format</label>
+      <select id="fmt"><option value="png">PNG — lossless</option><option value="jpg">JPG — smaller file</option></select>
+      <p class="err" id="err"></p>
+      <p class="note">Processed locally in your browser — photos are never uploaded. Paste fills Before first, then After.</p>
+    </div>
+    <div class="stage">
+      <div class="stage-top"><span><span class="dot"></span>Preview</span><span class="dim" id="dim"></span></div>
+      <div class="stage-body">
+        <div class="stage-empty" id="empty"><b>Your comparison will appear here</b><span>Add a before and an after photo. Heights match automatically in side-by-side mode.</span></div>
+        <canvas id="cv" style="display:none"></canvas>
+        <div class="compare" id="compare" style="display:none">
+          <img id="cmpAfter" alt="" />
+          <img id="cmpBefore" class="top" alt="" />
+          <span class="taglab" id="cmpLabB" style="left:12px">Before</span>
+          <span class="taglab" id="cmpLabA" style="right:12px">After</span>
+          <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="Compare slider" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how" style="padding:40px 0 8px">
+  <div class="sec-head"><div><p class="kicker">How it works</p><h2>Three steps to a comparison</h2></div>
+  <p class="lead">Works with any pair: two phone photos, an original and an AI edit, or screenshots from two app versions.</p></div>
+  <div class="steps"><div class="step"><div class="n">STEP 01</div><h3>Add before & after</h3><p>Click each slot, drag a file onto it, or paste with Ctrl+V (first paste fills Before, second fills After).</p></div><div class="step"><div class="n">STEP 02</div><h3>Style it</h3><p>Side by side or stacked, your own label text, label corner, divider width and color. Drag the slider preview to check alignment.</p></div><div class="step"><div class="n">STEP 03</div><h3>Download</h3><p>Save one PNG or JPG with labels baked in, ready for a post, listing or report.</p></div></div>
+</section>
+
+<section class="block" style="padding:40px 0 8px">
+  <div class="sec-head"><div><p class="kicker">Good to know</p><h2>Comparisons that line up</h2></div></div>
+  <div class="feats"><article class="feat"><div class="num">01</div><h3>Heights matched automatically</h3><p>Side-by-side mode scales both photos to the same height; stacked mode matches widths. Different phone resolutions stop mattering — edges line up and the change is what stands out.</p></article><article class="feat"><div class="num">02</div><h3>Labels your way</h3><p>Rename Before/After to anything — "Week 1 / Week 12", "Original / AI edit", dates — and place them in any corner. Labels render as readable pills on the downloaded image.</p></article><article class="feat"><div class="num">03</div><h3>Slider preview</h3><p>Drag across the comparison to wipe between the two photos and spot differences pixel by pixel before you commit to the static download.</p></article><article class="feat"><div class="num">04</div><h3>Pair it with AI edits</h3><p>Generate the "after" with <a href="/nano-banana-3-generator/">Nano Banana 3</a> or <a href="/gpt-image-2-5-generator/">GPT Image 2.5</a> — new accounts get 3 free images — then line it up against the original here.</p></article></div>
+</section>
+
+<section class="block" style="padding:40px 0 8px">
+  <div class="ctaband">
+    <div><h2>Need the picture itself, not just the edit?</h2>
+    <p>Create it with AI instead: new ModelPixLab accounts get <b>3 free images</b> — transparent-background PNGs with Nano Banana 3, or posters with accurate text on GPT Image 2.5. No credit card.</p></div>
+    <div class="acts"><a class="solid" href="/nano-banana-3-generator/">Try Nano Banana 3</a><a href="/gpt-image-2-5-generator/">Try GPT Image 2.5</a></div>
+  </div>
+</section>
+
+<section class="block" id="related" style="padding:40px 0 8px">
+  <div class="sec-head"><div><p class="kicker">More free tools</p><h2>Keep going on ModelPixLab</h2></div>
+  <p class="lead">Every tool below is free. The image tools run in your browser; the AI generators share one account and credit balance.</p></div>
+  <div class="models">
+    <article class="mcard"><div class="tagrow"><span class="tag live">Free tool</span></div><h3>Combine Images</h3><p>Merge photos side by side, stacked or in a grid, with gap and background controls.</p><a class="go" href="/combine-images/">Open tool →</a></article>
+    <article class="mcard"><div class="tagrow"><span class="tag live">Free tool</span></div><h3>Compress to 100KB</h3><p>Shrink an image to 100KB (or 50–500KB) for forms and uploads, quality tuned automatically.</p><a class="go" href="/compress-image-to-100kb/">Open tool →</a></article>
+    <article class="mcard"><div class="tagrow"><span class="tag live">Free tool</span></div><h3>PNG to JPG Converter</h3><p>Batch-convert PNG, JPG, WebP and GIF with quality control and transparency fill.</p><a class="go" href="/png-to-jpg/">Open tool →</a></article>
+    <article class="mcard"><div class="tagrow"><span class="tag live">Free tool</span></div><h3>Stitch Screenshots</h3><p>Join screenshots into one long image with overlapping parts removed automatically.</p><a class="go" href="/stitch-screenshots/">Open tool →</a></article>
+    <article class="mcard"><div class="tagrow"><span class="tag live">Free tool</span></div><h3>Screenshot Beautifier</h3><p>Put a screenshot in a window frame on a gradient background and export a 2x PNG.</p><a class="go" href="/screenshot-beautifier/">Open tool →</a></article>
+    <article class="mcard"><div class="tagrow"><span class="tag live">AI · Dec 2026</span></div><h3>Nano Banana 3 Generator</h3><p>Google's newest image model: transparent-background PNGs and consistent characters. 3 free images for new accounts.</p><a class="go" href="/nano-banana-3-generator/">Generate free →</a></article>
+    <article class="mcard"><div class="tagrow"><span class="tag live">AI</span></div><h3>GPT Image 2.5 Generator</h3><p>Create posters, covers and product shots from a sentence — especially strong when the image needs accurate text.</p><a class="go" href="/gpt-image-2-5-generator/">Generate free →</a></article>
+  </div>
+</section>
+
+<section class="block" id="faq" style="padding:40px 0 30px">
+  <div class="sec-head"><div><p class="kicker">FAQ</p><h2>Before & after FAQ</h2></div></div>
+  <div class="faq"><details><summary>What if my two photos are different sizes?</summary><div class="a">They are scaled to a common height (side by side) or width (stacked) without stretching, so aspect ratios stay true. The smaller photo is not upscaled beyond the match, which keeps both sharp.</div></details><details><summary>Can I change the Before/After labels?</summary><div class="a">Yes. Type any text for each label and choose which corner they sit in. Clear a label to hide it entirely.</div></details><details><summary>Is the slider included in the download?</summary><div class="a">No — the slider is a preview for checking alignment. The download is a single static PNG or JPG with both photos, divider and labels baked in.</div></details><details><summary>Side by side or stacked?</summary><div class="a">Side by side reads best on desktop and in listings. Stacked fits phone feeds and stories, where vertical space is cheap and horizontal space is not.</div></details><details><summary>Can I compare an original with an AI-edited version?</summary><div class="a">That is a perfect use. Generate or edit the second version with <a href="/nano-banana-3-generator/">Nano Banana 3</a> or <a href="/gpt-image-2-5-generator/">GPT Image 2.5</a> on ModelPixLab (3 free images for new accounts), then line the pair up here.</div></details><details><summary>Are my photos uploaded?</summary><div class="a">No. Both photos are processed on a canvas in your browser and never sent anywhere. No sign-up, no watermark.</div></details></div>
+</section>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="cols">
+<a class="brand" href="/" style="font-size:15px"><span class="brand-mark" style="width:30px;height:26px;font-size:10px">M<i>P</i></span><span>Model<em>Pix</em>Lab</span></a>
+<a href="/gpt-image-2-5-generator/">GPT Image 2.5 Generator</a>
+<a href="/nano-banana-3-generator/">Nano Banana 3 Generator</a>
+<a href="/nano-banana-2-generator/">Nano Banana 2 Generator</a>
+<a href="/pricing/">Pricing</a>
+<a href="/how-to-use/">How to use</a>
+</div>
+<div class="foot-contact">Free image tools: <a href="/combine-images/">Combine Images</a> · <a href="/compress-image-to-100kb/">Compress to 100KB</a> · <a href="/png-to-jpg/">PNG to JPG Converter</a> · <a href="/stitch-screenshots/">Stitch Screenshots</a> · <a href="/before-and-after-maker/">Before & After Maker</a> · <a href="/screenshot-beautifier/">Screenshot Beautifier</a></div>
+<div class="foot-contact"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/about/">About</a><br />Contact: <a href="mailto:support@modelpixlab.com">support@modelpixlab.com</a></div>
+<p class="fine">Free in-browser tool by ModelPixLab. Your photos are processed locally and never uploaded.</p>
+</div></footer>
+<script>
+(function(){
+
+function $(id){return document.getElementById(id)}
+function fmtBytes(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(2)+' MB'}
+function baseName(n){return (n||'image').replace(/\.[^.]+$/,'')||'image'}
+function loadFile(file){return new Promise(function(res,rej){var url=URL.createObjectURL(file);var img=new Image();img.onload=function(){res({file:file,url:url,img:img,w:img.naturalWidth,h:img.naturalHeight,name:file.name||'pasted-image.png',size:file.size})};img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('Could not read that image. Try a JPG, PNG or WebP file.'))};img.src=url})}
+function downloadBlob(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600)}
+function canvasBlob(canvas,type,q){return new Promise(function(res){canvas.toBlob(function(b){res(b)},type,q)})}
+function setupDrop(el,cb){['dragenter','dragover'].forEach(function(ev){el.addEventListener(ev,function(e){e.preventDefault();el.classList.add('over')})});['dragleave','drop'].forEach(function(ev){el.addEventListener(ev,function(e){e.preventDefault();el.classList.remove('over')})});el.addEventListener('drop',function(e){var fs=[].slice.call((e.dataTransfer&&e.dataTransfer.files)||[]).filter(function(f){return f.type.indexOf('image/')===0});if(fs.length)cb(fs)})}
+function setupPaste(cb){document.addEventListener('paste',function(e){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'))return;var items=(e.clipboardData||{}).items||[];var fs=[];for(var i=0;i<items.length;i++){if(items[i].type.indexOf('image/')===0){var f=items[i].getAsFile();if(f)fs.push(f)}}if(fs.length){e.preventDefault();cb(fs)}})}
+function segWire(id,cb){var box=$(id);if(!box)return;box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(box.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});cb(b.getAttribute('data-v'))})}
+function showErr(msg){var e=$('err');if(!e)return;if(msg){e.textContent=msg;e.style.display='block'}else{e.style.display='none'}}
+
+
+var before=null, after=null, layout='side', sliderMode=false;
+function setSlot(which,item){
+  if(which==='before'){ if(before)URL.revokeObjectURL(before.url); before=item; }
+  else{ if(after)URL.revokeObjectURL(after.url); after=item; }
+  var slot=$(which==='before'?'slotBefore':'slotAfter');
+  var img=$(which==='before'?'imgBefore':'imgAfter');
+  img.src=item.url; slot.classList.add('has');
+  render();
+}
+function addTo(which,files){
+  if(!files.length)return;
+  showErr('');
+  loadFile(files[0]).then(function(it){ setSlot(which,it); })
+    .catch(function(e){ showErr(e.message); });
+}
+function drawLabel(x,text,px,py,boxW,boxH,pos,fs){
+  if(!text)return;
+  x.font='700 '+fs+'px '+getComputedStyle(document.body).fontFamily;
+  var tw=x.measureText(text).width;
+  var padX=fs*0.55, pillW=tw+padX*2, pillH=fs*1.7, m=fs*0.6;
+  var lx=(pos==='tl'||pos==='bl')?px+m:px+boxW-pillW-m;
+  var ly=(pos==='tl'||pos==='tr')?py+m:py+boxH-pillH-m;
+  x.fillStyle='rgba(20,23,20,.72)';
+  x.beginPath();
+  if(x.roundRect){ x.roundRect(lx,ly,pillW,pillH,pillH/2); } else { x.rect(lx,ly,pillW,pillH); }
+  x.fill();
+  x.fillStyle='#ffffff';
+  x.textBaseline='middle';
+  x.fillText(text,lx+padX,ly+pillH/2+1);
+}
+function render(){
+  var ready=!!(before&&after);
+  $('dl').disabled=!ready;
+  $('sliderToggle').disabled=!ready;
+  var cv=$('cv'), empty=$('empty'), cmp=$('compare');
+  if(!ready){
+    cv.style.display='none'; cmp.style.display='none'; empty.style.display='block';
+    $('dim').textContent='';
+    return;
+  }
+  empty.style.display='none';
+  var div=+$('divider').value, pos=$('labelPos').value;
+  var W,H,b1,b2,fs;
+  if(layout==='side'){
+    H=Math.min(before.h,after.h,2000);
+    var w1=Math.round(before.w*H/before.h), w2=Math.round(after.w*H/after.h);
+    W=w1+div+w2;
+    if(W>10000){ var s=10000/W; H=Math.round(H*s); div=Math.round(div*s);
+      w1=Math.round(before.w*H/before.h); w2=Math.round(after.w*H/after.h); W=w1+div+w2; }
+    b1={x:0,y:0,w:w1,h:H}; b2={x:w1+div,y:0,w:w2,h:H};
+    fs=Math.max(18,Math.min(64,Math.round(H*0.035)));
+  }else{
+    W=Math.min(before.w,after.w,2000);
+    var h1=Math.round(before.h*W/before.w), h2=Math.round(after.h*W/after.w);
+    H=h1+div+h2;
+    if(H>16000){ var s2=16000/H; W=Math.round(W*s2); div=Math.round(div*s2);
+      h1=Math.round(before.h*W/before.w); h2=Math.round(after.h*W/after.w); H=h1+div+h2; }
+    b1={x:0,y:0,w:W,h:h1}; b2={x:0,y:h1+div,w:W,h:h2};
+    fs=Math.max(18,Math.min(64,Math.round(W*0.035)));
+  }
+  cv.width=W; cv.height=H;
+  var x=cv.getContext('2d');
+  x.fillStyle=$('divColor').value; x.fillRect(0,0,W,H);
+  x.drawImage(before.img,b1.x,b1.y,b1.w,b1.h);
+  x.drawImage(after.img,b2.x,b2.y,b2.w,b2.h);
+  drawLabel(x,$('labelBefore').value.trim(),b1.x,b1.y,b1.w,b1.h,pos,fs);
+  drawLabel(x,$('labelAfter').value.trim(),b2.x,b2.y,b2.w,b2.h,pos,fs);
+  $('dim').textContent=W+' × '+H+' px';
+  if(sliderMode){
+    cv.style.display='none'; cmp.style.display='block';
+    cmp.style.aspectRatio=before.w+' / '+before.h;
+    $('cmpBefore').src=before.url; $('cmpAfter').src=after.url;
+    $('cmpLabB').textContent=$('labelBefore').value.trim()||'Before';
+    $('cmpLabA').textContent=$('labelAfter').value.trim()||'After';
+    applyCompare();
+  }else{
+    cmp.style.display='none'; cv.style.display='block';
+  }
+}
+function applyCompare(){
+  var v=+$('cmpRange').value;
+  $('cmpBefore').style.clipPath='inset(0 '+(100-v)+'% 0 0)';
+}
+$('cmpRange').addEventListener('input',applyCompare);
+$('sliderToggle').addEventListener('click',function(){
+  sliderMode=!sliderMode;
+  $('sliderToggle').textContent=sliderMode?'Canvas preview':'Slider preview';
+  render();
+});
+$('fileBefore').addEventListener('change',function(e){ addTo('before',[].slice.call(e.target.files)); e.target.value=''; });
+$('fileAfter').addEventListener('change',function(e){ addTo('after',[].slice.call(e.target.files)); e.target.value=''; });
+setupDrop($('slotBefore'),function(fs){ addTo('before',fs); });
+setupDrop($('slotAfter'),function(fs){ addTo('after',fs); });
+setupPaste(function(fs){
+  if(!before) addTo('before',fs);
+  else if(!after) addTo('after',fs);
+  else addTo('after',fs);
+});
+segWire('layoutSeg',function(v){ layout=v; render(); });
+['labelBefore','labelAfter'].forEach(function(id){ $(id).addEventListener('input',render); });
+$('labelPos').addEventListener('change',render);
+$('divider').addEventListener('input',function(){ $('dividerVal').textContent=$('divider').value+'px'; render(); });
+$('divColor').addEventListener('input',function(){ $('divColorVal').textContent=$('divColor').value; render(); });
+$('dl').addEventListener('click',function(){
+  var fmt=$('fmt').value;
+  var wasSlider=sliderMode;
+  if(wasSlider){ sliderMode=false; render(); }
+  canvasBlob($('cv'),fmt==='jpg'?'image/jpeg':'image/png',0.92).then(function(b){
+    if(b)downloadBlob(b,'modelpixlab-before-after.'+fmt);
+    if(wasSlider){ sliderMode=true; render(); }
+  });
+});
+
+})();
+</script>
+</body>
+</html>
