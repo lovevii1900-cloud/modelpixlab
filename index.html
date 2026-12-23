@@ -721,8 +721,8 @@ nav.main{margin:0 auto}
           <button type="button" data-prompt="Stylized 3D animated character portrait of a young explorer with a backpack, warm cinematic light">Characters</button>
           <button type="button" data-prompt="Overhead flat lay of a rustic breakfast table, sourdough toast, eggs and coffee, natural window light">Food</button>
           <button type="button" data-prompt="Rainy Tokyo street at dusk, neon signs reflecting on wet pavement, moody cinematic light">City scenes</button>
-          <button type="button" data-prompt="Cozy cabin in snowy pine forest at blue hour, warm light in windows, cinematic">Landscapes</button>
-          <button type="button" data-prompt="Bold retro travel poster of Kyoto in spring, flat illustration, limited palette">Posters</button>
+          <button type="button" data-prompt="A sunny 3D hillside path lined with sunflowers and tulips, storybook style">Landscapes</button>
+          <button type="button" data-prompt="A satellite catching golden sunrise above Earth, cinematic poster art">Posters</button>
         </div>
       </div>
       <script>
@@ -731,7 +731,7 @@ nav.main{margin:0 auto}
           var t=document.getElementById('prompt'); if(t){t.value=b.getAttribute('data-prompt');}
           document.querySelectorAll('.sentence-tabs button').forEach(function(x){x.classList.remove('on')});
           if(b.parentElement.classList.contains('sentence-tabs'))b.classList.add('on');
-          document.getElementById('create').scrollIntoView({behavior:'smooth',block:'center'});
+          if(b.parentElement.classList.contains('try-thumbs'))document.getElementById('create').scrollIntoView({behavior:'smooth',block:'center'});
         });
       });
       </script>
@@ -754,9 +754,10 @@ nav.main{margin:0 auto}
           'Characters':['/assets/gpt25-sample-3.jpg','Stylized 3D animated character portrait of a young explorer with a backpack, warm cinematic light','Consistent, expressive characters for stories, games and social posts.'],
           'Food':['/assets/gpt25-sample-4.jpg','Overhead flat lay of a rustic breakfast table, sourdough toast, eggs and coffee, natural window light','Menu and social-ready food photography without a shoot day.'],
           'City scenes':['/assets/gpt25-sample-1.jpg','Rainy Tokyo street at dusk, neon signs reflecting on wet pavement, moody cinematic light','Atmospheric city scenes for covers, blogs and backgrounds.'],
-          'Landscapes':['/assets/gpt25-sample-3.jpg','Cozy cabin in snowy pine forest at blue hour, warm light in windows, cinematic','Wallpapers and book covers painted from one line of text.'],
-          'Posters':['/assets/gpt25-sample-1.jpg','Bold retro travel poster of Kyoto in spring, flat illustration, limited palette','Print-ready poster art in any style you can describe.']
+          'Landscapes':['/assets/nanob-sample-6.jpg','A sunny 3D hillside path lined with sunflowers and tulips, storybook style','Wallpapers and book covers painted from one line of text.'],
+          'Posters':['/assets/nanob-sample-7.jpg','A satellite catching golden sunrise above Earth, cinematic poster art','Print-ready poster art in any style you can describe.']
         };
+        Object.values(data).forEach(function(d){var i=new Image();i.src=d[0];});
         document.querySelectorAll('.sentence-tabs button').forEach(function(b){
           b.addEventListener('click',function(){
             var d=data[b.textContent.trim()]; if(!d)return;
