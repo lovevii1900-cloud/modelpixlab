@@ -538,6 +538,21 @@ nav.main{margin:0 auto}
 .sentence-tabs button{border:0;background:none;font:inherit;font-size:16px;color:#3c3c46;padding:12px 18px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
 .sentence-tabs button.on{color:#16151c;font-weight:600;border-bottom-color:#5b5bf5}
 .stage{min-height:300px!important}
+
+/* showcase before/after */
+.showcase{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:28px;max-width:1180px;margin:56px auto 0;align-items:center;text-align:left}
+@media(max-width:900px){.showcase{grid-template-columns:1fr 1fr}.show-text{grid-column:1/-1}}
+.show-img{margin:0;position:relative;border-radius:24px;overflow:hidden;background:#f7f9f8;border:1px solid #e7e7ee;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
+.show-img img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:16px;left:16px;font-size:12px;font-weight:700;letter-spacing:.08em;padding:6px 14px;border-radius:999px;z-index:2}
+.badge-orig{background:#fff;color:#16151c;border:1px solid #e7e7ee}
+.badge-edit{background:#5b5bf5;color:#fff}
+.show-prompt{padding:36px;font-size:21px;line-height:1.55;color:#3c3c46;font-family:"Jost",sans-serif}
+.typed-pill{display:inline-block;background:rgba(91,91,245,.1);color:#5b5bf5;font-size:12.5px;font-weight:700;letter-spacing:.1em;padding:7px 16px;border-radius:999px}
+.show-text blockquote{margin:26px 0 0;font-family:"Jost",sans-serif;font-size:clamp(24px,2.6vw,34px);font-weight:600;line-height:1.3;color:#16151c}
+.show-text p{margin:22px 0 0;font-size:16.5px;color:#565560;line-height:1.6}
+.show-text a{display:inline-block;margin-top:20px;font-weight:600;color:#5b5bf5;text-decoration:none}
+
 .try-thumbs img{background:#eee}
 
 
@@ -719,6 +734,39 @@ nav.main{margin:0 auto}
           document.getElementById('create').scrollIntoView({behavior:'smooth',block:'center'});
         });
       });
+      </script>
+
+      
+      <div class="showcase">
+        <figure class="show-img"><span class="badge badge-orig">PROMPT</span><div class="show-prompt" id="showPrompt">“Minimalist product photo of a frosted glass perfume bottle on a stone pedestal, sage green studio backdrop”</div></figure>
+        <figure class="show-img"><span class="badge badge-edit">RESULT</span><img id="showImg" src="/assets/gpt25-sample-2.jpg" alt="AI generated result example" /></figure>
+        <div class="show-text">
+          <span class="typed-pill">✦ TYPED INSTRUCTION</span>
+          <blockquote id="showQuote">“Minimalist product photo of a frosted glass perfume bottle on a stone pedestal, sage green studio backdrop”</blockquote>
+          <p id="showDesc">Studio-grade product shots from a single sentence — no camera, no set, no retoucher.</p>
+          <a href="#create" id="showTry">Try it free →</a>
+        </div>
+      </div>
+      <script>
+      (function(){
+        var data={
+          'Product shots':['/assets/gpt25-sample-2.jpg','Minimalist product photo of a frosted glass perfume bottle on a stone pedestal, sage green studio backdrop','Studio-grade product shots from a single sentence — no camera, no set, no retoucher.'],
+          'Characters':['/assets/gpt25-sample-3.jpg','Stylized 3D animated character portrait of a young explorer with a backpack, warm cinematic light','Consistent, expressive characters for stories, games and social posts.'],
+          'Food':['/assets/gpt25-sample-4.jpg','Overhead flat lay of a rustic breakfast table, sourdough toast, eggs and coffee, natural window light','Menu and social-ready food photography without a shoot day.'],
+          'City scenes':['/assets/gpt25-sample-1.jpg','Rainy Tokyo street at dusk, neon signs reflecting on wet pavement, moody cinematic light','Atmospheric city scenes for covers, blogs and backgrounds.'],
+          'Landscapes':['/assets/gpt25-sample-3.jpg','Cozy cabin in snowy pine forest at blue hour, warm light in windows, cinematic','Wallpapers and book covers painted from one line of text.'],
+          'Posters':['/assets/gpt25-sample-1.jpg','Bold retro travel poster of Kyoto in spring, flat illustration, limited palette','Print-ready poster art in any style you can describe.']
+        };
+        document.querySelectorAll('.sentence-tabs button').forEach(function(b){
+          b.addEventListener('click',function(){
+            var d=data[b.textContent.trim()]; if(!d)return;
+            document.getElementById('showImg').src=d[0];
+            document.getElementById('showPrompt').textContent='“'+d[1]+'”';
+            document.getElementById('showQuote').textContent='“'+d[1]+'”';
+            document.getElementById('showDesc').textContent=d[2];
+          });
+        });
+      })();
       </script>
 
       <section class="block" id="examples">
