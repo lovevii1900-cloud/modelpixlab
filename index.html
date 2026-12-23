@@ -501,6 +501,23 @@ section.block{padding:72px 0 8px}
 .hero h1 .hl::before,.hero h1 .hl::after{display:none}
 .workspace .panel{padding:36px 40px 30px}
 
+/* Repic layout v4: near-empty workbench */
+.workspace .panel{display:flex;flex-direction:column;align-items:center;padding:64px 48px 44px}
+.drop-title{order:1;font-family:"Jost",sans-serif;font-size:22px;font-weight:600;color:#16151c;margin-bottom:26px}
+#prompt{order:2;border:0;background:transparent;text-align:center;font-size:17px;color:#3c3c46;min-height:30px;max-width:640px;padding:0}
+.gen{order:3;margin-top:30px;width:auto;padding:16px 44px;font-size:17px;border-radius:14px}
+.drop-hint{order:4;margin-top:20px;font-size:14.5px;color:#6b6b76}
+.tryrow{order:5;margin-top:34px;opacity:.85}
+.seg{order:6;margin-top:16px;max-width:480px}
+.row2{order:7;margin-top:12px;max-width:480px}
+.sketchrow{order:8;margin-top:16px;width:100%;max-width:480px}
+header.site .bar{justify-content:space-between}
+nav.main{margin:0 auto}
+.brand{color:#16151c!important}
+.brand em{color:#16151c;font-style:normal}
+.ghost-btn{border:0}
+
+
 
 </style>
 </head>
@@ -568,6 +585,7 @@ section.block{padding:72px 0 8px}
 
       <div class="workspace" id="create">
         <div class="panel">
+          <div class="drop-title">Describe an image to start</div>
           <div class="panel-head"><strong data-i18n="panelHead">Creator</strong><span>Flare + Sunburst</span></div>
           <p class="free-note">New here? Your first <b>3 images are free</b>.</p>
 
@@ -606,6 +624,7 @@ section.block{padding:72px 0 8px}
           <div id="tsWidget"></div>
           <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 
+          <div class="drop-hint">3 free images · No credit card required</div>
           <div class="sketchrow">
             <label class="up" for="sketchFile"><span data-i18n="sketchTxt">＋ Sketch / photo</span><span data-i18n="sketchUp">Upload</span></label>
             <input id="sketchFile" type="file" accept="image/*" hidden />
