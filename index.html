@@ -461,6 +461,28 @@ a{color:#5b5bf5}
 .workspace .panel{border:2px dashed rgba(91,91,245,.45);border-radius:24px;background:#fbfbff;padding:28px}
 header.site{background:rgba(255,255,255,.92)}
 .gallery figure.shot img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;max-height:420px}
+
+/* Repic layout v2 */
+.hero{padding:72px 0 0}
+.hero .eyebrow,.cn-title,.hero-side,.nb3-badge{display:none}
+.hero h1{font-size:clamp(38px,5.6vw,64px);font-weight:700;white-space:nowrap}
+@media(max-width:700px){.hero h1{white-space:normal}}
+.workspace{display:block;max-width:860px;margin:44px auto 0;background:transparent;border:0;overflow:visible;min-height:0}
+.workspace .panel{border:2px dashed #d9d9e8;border-radius:28px;background:#fff;padding:44px 48px 36px;text-align:center}
+.panel-head,.free-note,.lbl{display:none}
+#prompt{width:100%;border:0;outline:0;resize:none;text-align:center;font-size:19px;line-height:1.5;color:#16151c;background:transparent;min-height:64px}
+.tryrow{justify-content:center;margin-top:6px}
+.seg{max-width:420px;margin:18px auto 0}
+.row2{max-width:420px;margin:14px auto 0}
+.gen{max-width:340px;margin:26px auto 0;background:#5b5bf5;color:#fff;border-radius:16px;padding:17px 28px;font-size:17px;box-shadow:0 10px 24px rgba(91,91,245,.28)}
+.stage{margin-top:22px;border:1px solid #e7e7ee;border-radius:28px;overflow:hidden;background:#f7f9f8}
+.hcta{background:#5b5bf5;color:#fff;border-radius:10px;padding:10px 20px}
+.brand-mark{background:#5b5bf5;color:#fff}
+.seg button[aria-pressed="true"]{background:#5b5bf5;color:#fff}
+section.block{padding:72px 0 8px}
+.sec-head{justify-content:center;text-align:center}
+.sec-head .lead{margin:0 auto}
+
 </style>
 </head>
   <body>
@@ -509,7 +531,7 @@ header.site{background:rgba(255,255,255,.92)}
         <div class="hero-top">
           <div>
             <span class="eyebrow" data-i18n="eyebrow"><i></i> GPT Image 2.5 · Now in browser</span>
-            <h1 data-i18n="h1">Free AI image<br /><span class="thin">generator</span><br /><span class="hl">online.</span></h1>
+            <h1>ModelPixLab AI <span class="hl">Image Generator</span></h1>
             <p class="cn-title" data-i18n="cnTitle">GPT Image 2.5 Generator · Free AI Image Creator Online</p>
             <a class="nb3-badge" href="/nano-banana-3-generator/"><span class="dot"></span>Now with Nano Banana 3 — try Google's newest image model <span class="arr">Open generator →</span></a>
           </div>
