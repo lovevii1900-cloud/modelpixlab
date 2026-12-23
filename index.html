@@ -519,6 +519,11 @@ nav.main{margin:0 auto}
 
 /* Repic layout v5: truly minimal */
 .tryrow,.seg,.row2,.sketchrow{display:none!important}
+
+.model-pills{order:5;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.model-pills button{font:inherit;font-size:13.5px;font-weight:600;color:#565560;background:#fff;border:1px solid #e7e7ee;border-radius:999px;padding:7px 16px;cursor:pointer}
+.model-pills button.on{background:#5b5bf5;border-color:#5b5bf5;color:#fff}
+
 #prompt{border:0!important;background:transparent!important;box-shadow:none!important}
 .workspace .panel{padding:72px 48px 64px}
 
@@ -693,6 +698,12 @@ nav.main{margin:0 auto}
           <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 
           <div class="drop-hint">3 free images · No credit card required</div>
+          <div class="model-pills" role="group" aria-label="Model">
+            <button type="button" class="on" data-model="GPT Image 2.5">GPT Image 2.5</button>
+            <button type="button" data-model="Nano Banana 3">Nano Banana 3</button>
+            <button type="button" data-model="Seedream 5.5">Seedream 5.5</button>
+            <button type="button" data-model="FLUX 3">FLUX 3</button>
+          </div>
           <div class="sketchrow">
             <label class="up" for="sketchFile"><span data-i18n="sketchTxt">＋ Sketch / photo</span><span data-i18n="sketchUp">Upload</span></label>
             <input id="sketchFile" type="file" accept="image/*" hidden />
@@ -740,7 +751,7 @@ nav.main{margin:0 auto}
       </div>
       <div class="model-row">
         <div class="model-row-title"><span></span>Top AI models, one workspace<span></span></div>
-        <div class="model-names"><b>OpenAI</b><i>GPT Image 2.5</i><b>Google</b><i>Nano Banana 3</i><b>Google</b><i>Nano Banana 2</i></div>
+        <div class="model-names"><b>OpenAI</b><i>GPT Image 2.5</i><b>Google</b><i>Nano Banana 3</i><b>ByteDance</b><i>Seedream 5.5</i><b>Black Forest Labs</b><i>FLUX 3</i></div>
       </div>
       <div class="sentence-head">
         <h2>Create any image with one simple sentence</h2>
@@ -754,6 +765,7 @@ nav.main{margin:0 auto}
         </div>
       </div>
       <script>
+      document.querySelectorAll('.model-pills button').forEach(function(b){b.addEventListener('click',function(){window.__mplModel=b.getAttribute('data-model');document.querySelectorAll('.model-pills button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');});});
       document.querySelectorAll('.try-thumbs button,.sentence-tabs button').forEach(function(b){
         b.addEventListener('click',function(){
           var t=document.getElementById('prompt'); if(t){t.value=b.getAttribute('data-prompt');}
@@ -1645,7 +1657,7 @@ nav.main{margin:0 auto}
           fetch('/api/generate', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt: text || 'a creative AI image', model: 'GPT Image 2.5', size: sizeMap[sizeEl.value] || '1024x1024', turnstileToken: tsToken || '', source_share_id: ssGet('mpl_source_share') })
+            body: JSON.stringify({ prompt: text || 'a creative AI image', model: (window.__mplModel || 'GPT Image 2.5'), size: sizeMap[sizeEl.value] || '1024x1024', turnstileToken: tsToken || '', source_share_id: ssGet('mpl_source_share') })
           }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
           .then(function (d) {
             if (!d || !d.image) throw new Error('no_image');

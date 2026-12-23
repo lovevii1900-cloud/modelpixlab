@@ -21,6 +21,10 @@ const MODEL_MAP = {
   'gpt-image-2.5': 'gpt-image-2.5-ext',
   'Nano Banana 3': 'nano-banana-3-ext',
   'nano-banana-3': 'nano-banana-3-ext',
+  'Seedream 5.5': 'seedream-5-5',
+  'seedream-5-5': 'seedream-5-5',
+  'FLUX 3': 'flux-3-image',
+  'flux-3-image': 'flux-3-image',
 };
 
 // (free quota is now per-account in D1, granted at signup)
