@@ -150,6 +150,11 @@ export async function onRequestPost(context) {
     // --- Async submit + poll (APIMart) ---
     const { size, resolution } = toApimartSize((body.size || '1024x1024').toString());
     const submitBody = { model: modelId, prompt, size, resolution, n: 1 };
+    // Optional reference image (editing tools): data URI from the browser, size-capped.
+    const refImage = (body.image || '').toString();
+    if (refImage.startsWith('data:image/') && refImage.length < 6000000) {
+      submitBody.image_urls = [refImage];
+    }
     // gpt-image-2.5-ext selects Flare/Sunburst via `version`; direct -flare/-sunburst models ignore it.
     if (/gpt-image-2\.5-ext/i.test(modelId)) {
       submitBody.version = (body.version || 'flare').toString().toLowerCase() === 'sunburst' ? 'sunburst' : 'flare';
