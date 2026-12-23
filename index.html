@@ -522,6 +522,23 @@ nav.main{margin:0 auto}
 #prompt{border:0!important;background:transparent!important;box-shadow:none!important}
 .workspace .panel{padding:72px 48px 64px}
 
+/* Repic elements: thumbs, model row, sentence tabs */
+.try-thumbs{display:flex;align-items:center;justify-content:center;gap:14px;margin:34px auto 0;text-align:right;font-size:15px;color:#3c3c46;line-height:1.45}
+.try-thumbs button{border:0;background:none;padding:0;cursor:pointer}
+.try-thumbs img{width:64px;height:64px;object-fit:cover;border-radius:16px;display:block}
+.model-row{margin:64px auto 0;text-align:center}
+.model-row-title{display:flex;align-items:center;justify-content:center;gap:18px;font-size:14px;color:#3c3c46}
+.model-row-title span{display:block;width:64px;height:1px;background:#e7e7ee}
+.model-names{display:flex;justify-content:center;gap:56px;margin-top:30px;flex-wrap:wrap}
+.model-names b{font-size:19px;font-weight:600;color:#16151c}
+.model-names i{font-style:normal;font-size:15px;color:#6b6b76;margin-left:-44px;align-self:center}
+.sentence-head{margin:96px auto 0;text-align:center}
+.sentence-head h2{font-size:clamp(30px,4vw,44px);font-weight:700;margin:0 0 34px}
+.sentence-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #e7e7ee;max-width:860px;margin:0 auto}
+.sentence-tabs button{border:0;background:none;font:inherit;font-size:16px;color:#3c3c46;padding:12px 18px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.sentence-tabs button.on{color:#16151c;font-weight:600;border-bottom-color:#5b5bf5}
+
+
 
 
 
@@ -667,6 +684,40 @@ nav.main{margin:0 auto}
           </div>
         </div>
       </div>
+
+      
+      <div class="try-thumbs">
+        <span>No idea?<br />Try one of these:</span>
+        <button type="button" data-prompt="Stylized 3D animated character portrait of a young explorer with a backpack, warm cinematic light"><img src="/assets/gpt25-sample-3.jpg" alt="Try a character portrait prompt" loading="lazy" /></button>
+        <button type="button" data-prompt="Minimalist product photo of a frosted glass perfume bottle on a stone pedestal, sage green studio backdrop"><img src="/assets/gpt25-sample-2.jpg" alt="Try a product shot prompt" loading="lazy" /></button>
+        <button type="button" data-prompt="Rainy Tokyo street at dusk, neon signs reflecting on wet pavement, moody cinematic light"><img src="/assets/gpt25-sample-1.jpg" alt="Try a city scene prompt" loading="lazy" /></button>
+        <button type="button" data-prompt="Overhead flat lay of a rustic breakfast table, sourdough toast, eggs and coffee, natural window light"><img src="/assets/gpt25-sample-4.jpg" alt="Try a food flat lay prompt" loading="lazy" /></button>
+      </div>
+      <div class="model-row">
+        <div class="model-row-title"><span></span>Top AI models, one workspace<span></span></div>
+        <div class="model-names"><b>OpenAI</b><i>GPT Image 2.5</i><b>Google</b><i>Nano Banana 3</i><b>Google</b><i>Nano Banana 2</i></div>
+      </div>
+      <div class="sentence-head">
+        <h2>Create any image with one simple sentence</h2>
+        <div class="sentence-tabs" role="tablist">
+          <button type="button" class="on" data-prompt="Minimalist product photo of a frosted glass perfume bottle on a stone pedestal, sage green studio backdrop">Product shots</button>
+          <button type="button" data-prompt="Stylized 3D animated character portrait of a young explorer with a backpack, warm cinematic light">Characters</button>
+          <button type="button" data-prompt="Overhead flat lay of a rustic breakfast table, sourdough toast, eggs and coffee, natural window light">Food</button>
+          <button type="button" data-prompt="Rainy Tokyo street at dusk, neon signs reflecting on wet pavement, moody cinematic light">City scenes</button>
+          <button type="button" data-prompt="Cozy cabin in snowy pine forest at blue hour, warm light in windows, cinematic">Landscapes</button>
+          <button type="button" data-prompt="Bold retro travel poster of Kyoto in spring, flat illustration, limited palette">Posters</button>
+        </div>
+      </div>
+      <script>
+      document.querySelectorAll('.try-thumbs button,.sentence-tabs button').forEach(function(b){
+        b.addEventListener('click',function(){
+          var t=document.getElementById('prompt'); if(t){t.value=b.getAttribute('data-prompt');}
+          document.querySelectorAll('.sentence-tabs button').forEach(function(x){x.classList.remove('on')});
+          if(b.parentElement.classList.contains('sentence-tabs'))b.classList.add('on');
+          document.getElementById('create').scrollIntoView({behavior:'smooth',block:'center'});
+        });
+      });
+      </script>
 
       <section class="block" id="examples">
         <div class="sec-head">
