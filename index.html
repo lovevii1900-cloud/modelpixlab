@@ -578,6 +578,30 @@ nav.main{margin:0 auto}
 
 
 
+
+#pricing{display:none}
+.pricing2{max-width:1180px;margin:110px auto 0;padding:0 20px;text-align:center}
+.pricing2>h2{font-size:clamp(32px,4.4vw,48px);font-weight:700;margin:0 0 36px}
+.pay-toggle{display:inline-flex;background:#f1f1f6;border-radius:999px;padding:5px;margin-bottom:44px}
+.pay-toggle button{font:inherit;font-size:15px;font-weight:600;color:#565560;background:transparent;border:0;border-radius:999px;padding:9px 26px;cursor:pointer}
+.pay-toggle button.on{background:#fff;color:#16151c;box-shadow:0 2px 10px rgba(22,21,28,.1)}
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:left}
+@media(max-width:900px){.pcards{grid-template-columns:1fr}}
+.pcard{border:1px solid #e7e7ee;border-radius:26px;padding:36px 34px;background:#fff}
+.pcard.hot{border:2px solid #5b5bf5}
+.pcard-name{font-family:"Jost",sans-serif;font-size:23px;font-weight:700;display:flex;align-items:center;gap:12px}
+.pcard-badge{font-family:"DM Sans",sans-serif;font-size:12.5px;font-weight:700;color:#5b5bf5;background:rgba(91,91,245,.1);border-radius:999px;padding:4px 13px}
+.pcard-price{font-family:"Jost",sans-serif;font-size:56px;font-weight:700;margin-top:20px}
+.pcard-per{color:#565560;font-size:15px;margin-top:4px}
+.pcard-credits{background:rgba(91,91,245,.07);border-radius:16px;padding:18px 20px;margin:28px 0}
+.pcard-credits b{display:block;color:#5b5bf5;font-size:17px}
+.pcard-credits span{color:#6b6b76;font-size:14px}
+.pcard-btn{width:100%;font:inherit;font-size:16px;font-weight:700;padding:16px;border-radius:14px;border:1px solid #d9d9e2;background:#fff;color:#16151c;cursor:pointer}
+.pcard-btn.hot{background:#5b5bf5;border-color:#5b5bf5;color:#fff}
+.pcard ul{list-style:none;padding:26px 0 0;margin:26px 0 0;border-top:1px solid #eef0f7}
+.pcard li{position:relative;padding-left:30px;margin-bottom:15px;color:#3c3c46;font-size:15.5px;line-height:1.5}
+.pcard li::before{content:"✓";position:absolute;left:0;color:#5b5bf5;font-weight:700}
+
 .mq-section{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center;max-width:1180px;margin:110px auto 0;padding:0 20px}
 @media(max-width:900px){.mq-section{grid-template-columns:1fr}}
 .mq-text h3{font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.22;margin:24px 0 0}
@@ -929,6 +953,56 @@ nav.main{margin:0 auto}
         <h2>Every AI image tool, one workspace</h2>
         <div class="tools-grid"><a class="tool-card" href="/remove-background/"><b>Remove Background</b><span>Clean cutouts in one click</span><i>→</i></a><a class="tool-card" href="/edit-text-in-image/"><b>Edit Text in Image</b><span>Fix typos, dates & prices</span><i>→</i></a><a class="tool-card" href="/photo-restoration/"><b>Photo Restoration</b><span>Repair old family photos</span><i>→</i></a><a class="tool-card" href="/image-upscaler/"><b>Image Upscaler</b><span>Enhance detail up to 4K</span><i>→</i></a><a class="tool-card" href="/remove-object/"><b>Remove Object</b><span>Erase people & clutter</span><i>→</i></a><a class="tool-card" href="/ai-headshot/"><b>AI Headshot</b><span>LinkedIn-ready portraits</span><i>→</i></a><a class="tool-card" href="/outfit-change/"><b>Outfit Change</b><span>Try clothes on any photo</span><i>→</i></a><a class="tool-card" href="/screenshot-beautifier/"><b>Screenshot Beautifier</b><span>Post-ready screenshots</span><i>→</i></a><a class="tool-card" href="/compress-image-to-100kb/"><b>Compress to 100KB</b><span>Exact size, no upload</span><i>→</i></a></div>
       </section>
+
+      
+      <section class="pricing2" id="pricing2">
+        <h2>Free to try, top up whenever you need</h2>
+        <div class="pay-toggle"><button type="button" class="on" data-pay="once">Pay once</button><button type="button" data-pay="monthly">Monthly</button></div>
+        <div class="pcards" data-set="once"><div class="pcard">
+      <div class="pcard-name">Starter</div>
+      <div class="pcard-price">$4.90</div><div class="pcard-per">One-time payment</div>
+      <div class="pcard-credits"><b>⚡ 100 credits</b><span>Up to 100 AI images or edits</span></div>
+      <button class="pcard-btn" type="button" data-open-pay>Get Starter</button>
+      <ul><li>GPT Image, Nano Banana, Seedream &amp; FLUX</li><li>Up to 4K export, no watermark</li><li>Commercial rights included</li><li>Failed runs auto-refund credits</li></ul>
+    </div><div class="pcard hot">
+      <div class="pcard-name">Plus<span class="pcard-badge">Most popular</span></div>
+      <div class="pcard-price">$12.90</div><div class="pcard-per">One-time payment</div>
+      <div class="pcard-credits"><b>⚡ 300 credits</b><span>Up to 300 AI images or edits</span></div>
+      <button class="pcard-btn hot" type="button" data-open-pay>Get Plus</button>
+      <ul><li>GPT Image, Nano Banana, Seedream &amp; FLUX</li><li>Up to 4K export, no watermark</li><li>Commercial rights included</li><li>Failed runs auto-refund credits</li></ul>
+    </div><div class="pcard">
+      <div class="pcard-name">Pro<span class="pcard-badge">Best value</span></div>
+      <div class="pcard-price">$29.90</div><div class="pcard-per">One-time payment</div>
+      <div class="pcard-credits"><b>⚡ 800 credits</b><span>Up to 800 AI images or edits</span></div>
+      <button class="pcard-btn" type="button" data-open-pay>Get Pro</button>
+      <ul><li>GPT Image, Nano Banana, Seedream &amp; FLUX</li><li>Up to 4K export, no watermark</li><li>Commercial rights included</li><li>Failed runs auto-refund credits</li></ul>
+    </div></div>
+        <div class="pcards" data-set="monthly" style="display:none"><div class="pcard">
+      <div class="pcard-name">Creator</div>
+      <div class="pcard-price">$9.90</div><div class="pcard-per">Per month</div>
+      <div class="pcard-credits"><b>⚡ 250 credits / month</b><span>Up to 250 AI images or edits</span></div>
+      <button class="pcard-btn" type="button" data-open-pay>Get Creator</button>
+      <ul><li>GPT Image, Nano Banana, Seedream &amp; FLUX</li><li>Up to 4K export, no watermark</li><li>Commercial rights included</li><li>Failed runs auto-refund credits</li></ul>
+    </div><div class="pcard hot">
+      <div class="pcard-name">Pro<span class="pcard-badge">Most popular</span></div>
+      <div class="pcard-price">$19.90</div><div class="pcard-per">Per month</div>
+      <div class="pcard-credits"><b>⚡ 700 credits / month</b><span>Up to 700 AI images or edits</span></div>
+      <button class="pcard-btn hot" type="button" data-open-pay>Get Pro</button>
+      <ul><li>GPT Image, Nano Banana, Seedream &amp; FLUX</li><li>Up to 4K export, no watermark</li><li>Commercial rights included</li><li>Failed runs auto-refund credits</li></ul>
+    </div><div class="pcard">
+      <div class="pcard-name">Studio<span class="pcard-badge">Best value</span></div>
+      <div class="pcard-price">$39.90</div><div class="pcard-per">Per month</div>
+      <div class="pcard-credits"><b>⚡ 1,600 credits / month</b><span>Up to 1,600 AI images or edits</span></div>
+      <button class="pcard-btn" type="button" data-open-pay>Get Studio</button>
+      <ul><li>GPT Image, Nano Banana, Seedream &amp; FLUX</li><li>Up to 4K export, no watermark</li><li>Commercial rights included</li><li>Failed runs auto-refund credits</li></ul>
+    </div></div>
+      </section>
+      <script>
+      document.querySelectorAll('.pay-toggle button').forEach(function(b){b.addEventListener('click',function(){
+        document.querySelectorAll('.pay-toggle button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+        document.querySelectorAll('.pcards').forEach(function(c){c.style.display=c.getAttribute('data-set')===b.getAttribute('data-pay')?'grid':'none';});
+      });});
+      </script>
 
       <section class="block" id="examples">
         <div class="sec-head">
