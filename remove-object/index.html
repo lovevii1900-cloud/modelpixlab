@@ -36,7 +36,25 @@ section p,section li{color:#3c3c46;line-height:1.7;font-size:16px}
 .faq h3{font-size:17px;margin:26px 0 6px}
 footer{border-top:1px solid #e7e7ee;margin-top:80px;padding:28px;text-align:center;color:#6b6b76;font-size:14px}
 footer a{color:#565560;margin:0 10px;text-decoration:none}
-.faq details{border-top:1px solid #e7e7ee}.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 4px;font-family:"Jost",sans-serif;font-size:19px;font-weight:600}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-size:24px;color:#565560}.faq details[open] summary::after{content:"–"}.faq .a{padding:0 4px 26px;color:#565560;line-height:1.7}</style></head><body>
+.faq details{border-top:1px solid #e7e7ee}.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 4px;font-family:"Jost",sans-serif;font-size:19px;font-weight:600}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-size:24px;color:#565560}.faq details[open] summary::after{content:"–"}.faq .a{padding:0 4px 26px;color:#565560;line-height:1.7}
+footer.site{display:none}
+.site2{background:#f7f9f8;border-top:1px solid #e7e7ee;margin-top:110px;padding:64px 28px 0;font-family:"DM Sans",system-ui,sans-serif}
+.foot-top{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:44px;border-bottom:1px solid #e7e7ee}
+.foot-brand .brand{font-family:"Jost",sans-serif;font-weight:700;font-size:24px;color:#16151c;text-decoration:none}
+.foot-brand .brand b{background:#5b5bf5;color:#fff;border-radius:9px;padding:4px 10px;margin-right:10px}
+.foot-brand p{margin:22px 0 0;font-size:17px;color:#3c3c46}
+.hl-frame{color:#5b5bf5;font-weight:600;padding:.02em .14em;background:linear-gradient(#5b5bf5,#5b5bf5) left top/11px 2.5px,linear-gradient(#5b5bf5,#5b5bf5) left top/2.5px 11px,linear-gradient(#5b5bf5,#5b5bf5) right top/11px 2.5px,linear-gradient(#5b5bf5,#5b5bf5) right top/2.5px 11px,linear-gradient(#5b5bf5,#5b5bf5) left bottom/11px 2.5px,linear-gradient(#5b5bf5,#5b5bf5) left bottom/2.5px 11px,linear-gradient(#5b5bf5,#5b5bf5) right bottom/11px 2.5px,linear-gradient(#5b5bf5,#5b5bf5) right bottom/2.5px 11px;background-repeat:no-repeat}
+.foot-touch span{font-size:13px;font-weight:700;letter-spacing:.1em;color:#565560}
+.foot-touch div{margin-top:16px;display:flex;gap:22px}
+.foot-touch a{color:#16151c;text-decoration:none;font-size:20px}
+.foot-cols{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:28px;padding:48px 0}
+@media(max-width:900px){.foot-cols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.foot-cols{grid-template-columns:repeat(2,1fr)}}
+.foot-cols h4{font-family:"Jost",sans-serif;font-size:16.5px;margin:0 0 20px;color:#16151c}
+.foot-cols a{display:block;color:#565560;text-decoration:none;font-size:15px;margin-bottom:14px}
+.foot-cols a:hover{color:#5b5bf5}
+.foot-bottom{max-width:1180px;margin:0 auto;border-top:1px solid #e7e7ee;padding:24px 0 30px;color:#565560;font-size:14.5px}
+</style></head><body>
 <header><a class="brand" href="/"><b>MP</b>ModelPixLab</a>
 <nav><a href="/nano-banana-3-generator/">Nano Banana 3</a><a href="/remove-object/">Remove Background</a><a href="/pricing/">Pricing</a><a class="cta" href="/">Start free</a></nav></header>
 <main>
@@ -58,8 +76,29 @@ footer a{color:#565560;margin:0 10px;text-decoration:none}
 <section><h2>How it works</h2><p>Upload a photo and describe what should disappear — tourists, wires, signs, clutter. The AI removes it and rebuilds the background so the edit is invisible.</p>
 <p>Powered by Nano Banana 3, GPT Image 2.5, Seedream 5.5 and FLUX 3 in one workspace. Prefer generating from scratch? Try the <a href="/">free AI image generator</a> or the <a href="/nano-banana-3-generator/">Nano Banana 3 generator</a>.</p></section>
 <section class="faq"><h2>ModelPixLab FAQ</h2><details><summary>Can it remove people?</summary><div class="a">Yes — describe who or where, e.g. "the man in the red jacket on the left".</div></details><details><summary>Does it leave smudges?</summary><div class="a">The background is reconstructed with matching texture and lighting, not blurred over.</div></details><details><summary>Is it free?</summary><div class="a">New accounts get 3 free images, no credit card required.</div></details><p style="text-align:center;margin-top:28px">Need a hand? <a href="mailto:support@modelpixlab.com" style="color:#16151c;font-weight:600">Contact support</a></p></section>
-<footer><a href="/">Home</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
-<div style="margin-top:12px">© 2026 ModelPixLab</div></footer>
+
+<footer class="site2">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <a class="brand" href="/"><b>MP</b>ModelPixLab</a>
+      <p><span class="hl-frame">Create</span> every picture with AI</p>
+    </div>
+    <div class="foot-touch">
+      <span>GET IN TOUCH</span>
+      <div><a href="mailto:support@modelpixlab.com" aria-label="Email">✉</a><a href="https://x.com/minicool1990" aria-label="X">𝕏</a></div>
+    </div>
+  </div>
+  <div class="foot-cols">
+    <div><h4>Product</h4><a href="/">AI Image Generator</a><a href="/nano-banana-3-generator/">Nano Banana 3</a><a href="/pricing/">Pricing</a></div>
+    <div><h4>Remove &amp; Clean</h4><a href="/remove-background/">Remove background</a><a href="/remove-object/">Remove object</a></div>
+    <div><h4>Enhance &amp; Restore</h4><a href="/image-upscaler/">Image upscaler</a><a href="/photo-restoration/">Restore old photos</a></div>
+    <div><h4>Restyle &amp; Retouch</h4><a href="/edit-text-in-image/">Edit text in image</a><a href="/ai-headshot/">AI headshot</a><a href="/outfit-change/">Change clothes</a></div>
+    <div><h4>Create &amp; Generate</h4><a href="/gpt-image-2-5-generator/">GPT Image 2.5</a><a href="/combine-images/">Combine images</a><a href="/screenshot-beautifier/">Screenshot beautifier</a><a href="/compress-image-to-100kb/">Compress to 100KB</a></div>
+    <div><h4>Company</h4><a href="/about/">About</a><a href="mailto:support@modelpixlab.com">Contact</a><a href="/terms/">Terms of service</a><a href="/privacy/">Privacy policy</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 ModelPixLab. All rights reserved.</span></div>
+</footer>
+
 <script>
 var imgData='';
 var file=document.getElementById('file'),preview=document.getElementById('preview'),

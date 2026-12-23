@@ -594,6 +594,25 @@ nav.main{margin:0 auto}
 .faq details[open] summary::after{content:"–"}
 .faq .a{padding:0 4px 28px;color:#565560;font-size:16.5px;line-height:1.7;max-width:860px}
 
+footer.site{display:none}
+.site2{background:#f7f9f8;border-top:1px solid #e7e7ee;margin-top:110px;padding:64px 28px 0;font-family:"DM Sans",system-ui,sans-serif}
+.foot-top{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:44px;border-bottom:1px solid #e7e7ee}
+.foot-brand .brand{font-family:"Jost",sans-serif;font-weight:700;font-size:24px;color:#16151c;text-decoration:none}
+.foot-brand .brand b{background:#5b5bf5;color:#fff;border-radius:9px;padding:4px 10px;margin-right:10px}
+.foot-brand p{margin:22px 0 0;font-size:17px;color:#3c3c46}
+.hl-frame{color:#5b5bf5;font-weight:600;padding:.02em .14em;background:linear-gradient(#5b5bf5,#5b5bf5) left top/11px 2.5px,linear-gradient(#5b5bf5,#5b5bf5) left top/2.5px 11px,linear-gradient(#5b5bf5,#5b5bf5) right top/11px 2.5px,linear-gradient(#5b5bf5,#5b5bf5) right top/2.5px 11px,linear-gradient(#5b5bf5,#5b5bf5) left bottom/11px 2.5px,linear-gradient(#5b5bf5,#5b5bf5) left bottom/2.5px 11px,linear-gradient(#5b5bf5,#5b5bf5) right bottom/11px 2.5px,linear-gradient(#5b5bf5,#5b5bf5) right bottom/2.5px 11px;background-repeat:no-repeat}
+.foot-touch span{font-size:13px;font-weight:700;letter-spacing:.1em;color:#565560}
+.foot-touch div{margin-top:16px;display:flex;gap:22px}
+.foot-touch a{color:#16151c;text-decoration:none;font-size:20px}
+.foot-cols{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:28px;padding:48px 0}
+@media(max-width:900px){.foot-cols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.foot-cols{grid-template-columns:repeat(2,1fr)}}
+.foot-cols h4{font-family:"Jost",sans-serif;font-size:16.5px;margin:0 0 20px;color:#16151c}
+.foot-cols a{display:block;color:#565560;text-decoration:none;font-size:15px;margin-bottom:14px}
+.foot-cols a:hover{color:#5b5bf5}
+.foot-bottom{max-width:1180px;margin:0 auto;border-top:1px solid #e7e7ee;padding:24px 0 30px;color:#565560;font-size:14.5px}
+
+
 .pricing2{max-width:1180px;margin:110px auto 0;padding:0 20px;text-align:center}
 .pricing2>h2{font-size:clamp(32px,4.4vw,48px);font-weight:700;margin:0 0 36px}
 .pay-toggle{display:inline-flex;background:#f1f1f6;border-radius:999px;padding:5px;margin-bottom:44px}
@@ -2268,5 +2287,27 @@ nav.main{margin:0 auto}
       })();
     </script>
     <script src="/waffo-checkout.js"></script>
-  </body>
+  
+<footer class="site2">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <a class="brand" href="/"><b>MP</b>ModelPixLab</a>
+      <p><span class="hl-frame">Create</span> every picture with AI</p>
+    </div>
+    <div class="foot-touch">
+      <span>GET IN TOUCH</span>
+      <div><a href="mailto:support@modelpixlab.com" aria-label="Email">✉</a><a href="https://x.com/minicool1990" aria-label="X">𝕏</a></div>
+    </div>
+  </div>
+  <div class="foot-cols">
+    <div><h4>Product</h4><a href="/">AI Image Generator</a><a href="/nano-banana-3-generator/">Nano Banana 3</a><a href="/pricing/">Pricing</a></div>
+    <div><h4>Remove &amp; Clean</h4><a href="/remove-background/">Remove background</a><a href="/remove-object/">Remove object</a></div>
+    <div><h4>Enhance &amp; Restore</h4><a href="/image-upscaler/">Image upscaler</a><a href="/photo-restoration/">Restore old photos</a></div>
+    <div><h4>Restyle &amp; Retouch</h4><a href="/edit-text-in-image/">Edit text in image</a><a href="/ai-headshot/">AI headshot</a><a href="/outfit-change/">Change clothes</a></div>
+    <div><h4>Create &amp; Generate</h4><a href="/gpt-image-2-5-generator/">GPT Image 2.5</a><a href="/combine-images/">Combine images</a><a href="/screenshot-beautifier/">Screenshot beautifier</a><a href="/compress-image-to-100kb/">Compress to 100KB</a></div>
+    <div><h4>Company</h4><a href="/about/">About</a><a href="mailto:support@modelpixlab.com">Contact</a><a href="/terms/">Terms of service</a><a href="/privacy/">Privacy policy</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 ModelPixLab. All rights reserved.</span></div>
+</footer>
+</body>
 </html>
