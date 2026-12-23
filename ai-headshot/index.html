@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Headshot Generator Online Free — Professional Portraits | ModelPixLab</title>
+<meta name="description" content="Turn a selfie into a professional headshot online free with AI. LinkedIn-ready portraits with studio lighting and clean backgrounds. 3 free images." />
+<link rel="canonical" href="https://modelpixlab.com/ai-headshot/" />
+<link rel="icon" type="image/png" href="/mp-icon.png" />
+<meta property="og:title" content="AI Headshot Generator Online Free — Professional Portraits | ModelPixLab" /><meta property="og:description" content="Turn a selfie into a professional headshot online free with AI. LinkedIn-ready portraits with studio lighting and clean backgrounds. 3 free images." />
+<meta property="og:url" content="https://modelpixlab.com/ai-headshot/" /><meta property="og:type" content="website" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "AI Headshot \u2014 ModelPixLab", "url": "https://modelpixlab.com/ai-headshot/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will it still look like me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 identity preservation is locked in the instruction; only lighting, background and styling change."}}, {"@type": "Question", "name": "Good for LinkedIn?", "acceptedAnswer": {"@type": "Answer", "text": "That is the main use: square, sharp, professional portraits ready for LinkedIn, resumes and team pages."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "New accounts get 3 free images, no credit card required."}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Jost:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#16151c;font-family:"DM Sans",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-bottom:1px solid #e7e7ee}
+.brand{font-family:"Jost",sans-serif;font-weight:700;font-size:20px;color:#16151c;text-decoration:none}
+.brand b{background:#5b5bf5;color:#fff;border-radius:8px;padding:3px 8px;margin-right:8px}
+nav a{color:#3c3c46;text-decoration:none;margin:0 14px;font-size:15px}
+.cta{background:#5b5bf5;color:#fff!important;border-radius:10px;padding:10px 20px;font-weight:600}
+main{max-width:860px;margin:0 auto;padding:64px 20px 40px;text-align:center}
+h1{font-family:"Jost",sans-serif;font-size:clamp(36px,5.4vw,58px);font-weight:700;margin:0 0 14px}
+h1 .hl{color:#5b5bf5}
+.sub{color:#565560;font-size:17px;max-width:620px;margin:0 auto 40px;line-height:1.6}
+.box{border:2px dashed #d9d9e8;border-radius:28px;padding:52px 40px}
+.box h2{font-family:"Jost",sans-serif;font-size:22px;margin:0 0 24px}
+#drop{cursor:pointer}#preview{max-width:100%;max-height:340px;border-radius:16px;display:none;margin:0 auto 20px}
+#instruction{width:100%;border:1px solid #e7e7ee;border-radius:14px;padding:14px 16px;font:inherit;font-size:15.5px;margin-bottom:20px}
+.gen{background:#5b5bf5;color:#fff;border:0;border-radius:14px;padding:16px 44px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(91,91,245,.28)}
+.gen:disabled{opacity:.55;cursor:wait}
+.hint{margin-top:18px;color:#6b6b76;font-size:14.5px}
+#status{margin-top:16px;font-size:15px;color:#565560}#status a{color:#5b5bf5}
+#result{max-width:100%;border-radius:20px;margin-top:28px;display:none}
+section{max-width:760px;margin:72px auto 0;text-align:left;padding:0 20px}
+section h2{font-family:"Jost",sans-serif;font-size:30px;text-align:center}
+section p,section li{color:#3c3c46;line-height:1.7;font-size:16px}
+.faq h3{font-size:17px;margin:26px 0 6px}
+footer{border-top:1px solid #e7e7ee;margin-top:80px;padding:28px;text-align:center;color:#6b6b76;font-size:14px}
+footer a{color:#565560;margin:0 10px;text-decoration:none}
+</style></head><body>
+<header><a class="brand" href="/"><b>MP</b>ModelPixLab</a>
+<nav><a href="/nano-banana-3-generator/">Nano Banana 3</a><a href="/ai-headshot/">Remove Background</a><a href="/pricing/">Pricing</a><a class="cta" href="/">Start free</a></nav></header>
+<main>
+<h1>AI <span class="hl">Headshot</span> Generator</h1>
+<p class="sub">Turn a selfie into a professional headshot online free with AI. LinkedIn-ready portraits with studio lighting and clean backgrounds. 3 free images.</p>
+<div class="box">
+<h2 id="boxTitle">Drop a photo to start</h2>
+<img id="preview" alt="Your uploaded photo preview" />
+<input id="file" type="file" accept="image/*" hidden />
+<button class="gen" id="uploadBtn" type="button">Upload photo</button>
+<div style="height:18px"></div>
+<input id="instruction" type="text" placeholder="Optional: e.g. navy blazer, soft gray background, friendly smile" />
+<button class="gen" id="genBtn" type="button" style="display:none">Run AI Headshot</button>
+<div class="hint">3 free images · No credit card required</div>
+<div id="status"></div>
+<img id="result" alt="AI Headshot result" />
+</div>
+</main>
+<section><h2>How it works</h2><p>Upload a clear selfie. The AI relights it like a studio portrait — clean background, professional styling — while keeping your face and identity exactly.</p>
+<p>Powered by Nano Banana 3, GPT Image 2.5, Seedream 5.5 and FLUX 3 in one workspace. Prefer generating from scratch? Try the <a href="/">free AI image generator</a> or the <a href="/nano-banana-3-generator/">Nano Banana 3 generator</a>.</p></section>
+<section class="faq"><h2>FAQ</h2><h3>Will it still look like me?</h3><p>Yes — identity preservation is locked in the instruction; only lighting, background and styling change.</p><h3>Good for LinkedIn?</h3><p>That is the main use: square, sharp, professional portraits ready for LinkedIn, resumes and team pages.</p><h3>Is it free?</h3><p>New accounts get 3 free images, no credit card required.</p></section>
+<footer><a href="/">Home</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+<div style="margin-top:12px">© 2026 ModelPixLab</div></footer>
+<script>
+var imgData='';
+var file=document.getElementById('file'),preview=document.getElementById('preview'),
+uploadBtn=document.getElementById('uploadBtn'),genBtn=document.getElementById('genBtn'),
+statusEl=document.getElementById('status'),result=document.getElementById('result');
+uploadBtn.onclick=function(){file.click();};
+file.onchange=function(){var f=file.files[0];if(!f)return;
+ var r=new FileReader();r.onload=function(){imgData=r.result;preview.src=imgData;preview.style.display='block';
+ uploadBtn.textContent='Change photo';genBtn.style.display='inline-block';
+ document.getElementById('boxTitle').textContent='Photo ready — add an instruction (optional)';};
+ r.readAsDataURL(f);};
+genBtn.onclick=function(){
+ if(!imgData){statusEl.textContent='Upload a photo first.';return;}
+ genBtn.disabled=true;statusEl.textContent='Working… this can take up to a minute.';
+ var extra=document.getElementById('instruction').value.trim();
+ var prompt='Turn this selfie into a professional corporate headshot: studio lighting, clean neutral background, sharp focus, keep the same person, face and identity exactly'+(extra?'. '+extra:'');
+ fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',
+  body:JSON.stringify({prompt:prompt,model:'Nano Banana 3',size:'1024x1024',image:imgData})})
+ .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
+ .then(function(o){
+   genBtn.disabled=false;
+   if(o.s===401){statusEl.innerHTML='Please <a href="/?next=/ai-headshot/">sign in</a> first — new accounts get 3 free images.';return;}
+   if(o.s===402){statusEl.innerHTML='Out of credits. <a href="/pricing/">See plans</a>.';return;}
+   var url=o.j&&(o.j.image||o.j.url||(o.j.data&&o.j.data[0]&&o.j.data[0].url));
+   if(url){result.src=url;result.style.display='block';statusEl.textContent='Done — right-click or long-press to save.';}
+   else statusEl.textContent='Something went wrong ('+(o.j&&o.j.error||o.s)+'). Your credit was refunded — try again.';
+ })
+ .catch(function(){genBtn.disabled=false;statusEl.textContent='Network error — try again.';});
+};
+</script></body></html>
