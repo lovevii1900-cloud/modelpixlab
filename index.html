@@ -580,6 +580,20 @@ nav.main{margin:0 auto}
 
 
 #pricing{display:none}
+
+/* FAQ accordion, reference style */
+#faq{max-width:980px;margin:0 auto}
+#faq .sec-head{justify-content:center;text-align:center}
+#faq .kicker{display:none}
+#faq h2{font-size:clamp(32px,4.4vw,46px)}
+.faq details{border-top:1px solid #e7e7ee;padding:0}
+.faq details:last-child{border-bottom:1px solid #e7e7ee}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 4px;font-family:"Jost",sans-serif;font-size:20px;font-weight:600;color:#16151c}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;font-weight:400;color:#565560;flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq .a{padding:0 4px 28px;color:#565560;font-size:16.5px;line-height:1.7;max-width:860px}
+
 .pricing2{max-width:1180px;margin:110px auto 0;padding:0 20px;text-align:center}
 .pricing2>h2{font-size:clamp(32px,4.4vw,48px);font-weight:700;margin:0 0 36px}
 .pay-toggle{display:inline-flex;background:#f1f1f6;border-radius:999px;padding:5px;margin-bottom:44px}
@@ -1132,7 +1146,7 @@ nav.main{margin:0 auto}
 
       <section class="block" id="faq">
         <div class="sec-head">
-          <div><p class="kicker" data-i18n="faqKicker">FAQ</p><h2 data-i18n="faqH2">Questions, answered</h2></div>
+          <div><p class="kicker" data-i18n="faqKicker">FAQ</p><h2>ModelPixLab FAQ</h2></div>
         </div>
         <div class="faq">
           <details><summary data-i18n="q1">What is GPT Image 2.5?</summary><div class="a">GPT Image 2.5 is OpenAI's image model released in September 2026. It comes in two versions — Flare for fast everyday generation and Sunburst for precision editing — and adds sketch-guided generation, templates, and multi-round editing that preserves details.</div></details>
