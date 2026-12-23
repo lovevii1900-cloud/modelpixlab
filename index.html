@@ -553,6 +553,25 @@ nav.main{margin:0 auto}
 .show-text p{margin:22px 0 0;font-size:16.5px;color:#565560;line-height:1.6}
 .show-text a{display:inline-block;margin-top:20px;font-weight:600;color:#5b5bf5;text-decoration:none}
 
+/* feature rows with before/after slider */
+.feature-rows{max-width:1180px;margin:110px auto 0;padding:0 20px}
+.feature-rows>h2{text-align:center;font-size:clamp(32px,4.4vw,48px);font-weight:700;line-height:1.18;margin:0 0 72px}
+.frow{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center;margin-bottom:96px}
+.frow.rev{grid-template-columns:1fr 1.15fr}
+@media(max-width:900px){.frow,.frow.rev{grid-template-columns:1fr;gap:32px}}
+.ba{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;cursor:ew-resize;touch-action:none;box-shadow:0 18px 44px rgba(22,21,28,.12)}
+.ba img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.ba-badge-r{left:auto;right:16px}
+.ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#16151c;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:none}
+.ba::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;pointer-events:none}
+.frow-text h3{font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1.25;margin:24px 0 0}
+.frow-text ul{list-style:none;padding:0;margin:24px 0 0}
+.frow-text li{position:relative;padding-left:30px;margin-bottom:14px;font-size:16.5px;color:#3c3c46;line-height:1.55}
+.frow-text li::before{content:"✓";position:absolute;left:0;color:#5b5bf5;font-weight:700}
+.frow-text a{display:inline-block;margin-top:14px;font-weight:600;color:#5b5bf5;text-decoration:none;font-size:16.5px}
+
+
 .try-thumbs img{background:#eee}
 
 
@@ -768,6 +787,64 @@ nav.main{margin:0 auto}
           });
         });
       })();
+      </script>
+
+      
+      <section class="feature-rows">
+        <h2>The AI image toolkit for<br />jobs that used to take hours</h2>
+        <div class="frow">
+          <div class="ba" data-ba>
+            <img class="ba-after" src="/assets/gpt25-sample-1.jpg" alt="Beautified screenshot style result" />
+            <div class="ba-before"><img src="/assets/gpt25-sample-1.jpg" alt="Original screenshot" style="filter:saturate(.35) brightness(1.06)" /></div>
+            <span class="badge badge-orig">BEFORE</span><span class="badge badge-edit ba-badge-r">AFTER</span>
+            <div class="ba-handle">↔</div>
+          </div>
+          <div class="frow-text">
+            <span class="typed-pill">✦ SCREENSHOT BEAUTIFIER</span>
+            <h3>Turn plain screenshots into post-ready visuals</h3>
+            <ul><li>Gradient backgrounds, padding and rounded corners in one click.</li><li>Runs 100% in your browser — images never upload.</li></ul>
+            <a href="/screenshot-beautifier/">Open Screenshot Beautifier →</a>
+          </div>
+        </div>
+        <div class="frow rev">
+          <div class="frow-text">
+            <span class="typed-pill">✦ COMPRESS TO 100KB</span>
+            <h3>Shrink images to 100KB without wrecking quality</h3>
+            <ul><li>Hit exact size limits for forms, exams and marketplaces.</li><li>Batch compress locally — no upload, no watermark.</li></ul>
+            <a href="/compress-image-to-100kb/">Open Image Compressor →</a>
+          </div>
+          <div class="ba" data-ba>
+            <img class="ba-after" src="/assets/gpt25-sample-4.jpg" alt="Compressed image result" />
+            <div class="ba-before"><img src="/assets/gpt25-sample-4.jpg" alt="Original image" style="filter:blur(1.2px) saturate(.6)" /></div>
+            <span class="badge badge-orig">BEFORE</span><span class="badge badge-edit ba-badge-r">AFTER</span>
+            <div class="ba-handle">↔</div>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="ba" data-ba>
+            <img class="ba-after" src="/assets/nanob-sample-5.jpg" alt="Combined images result" />
+            <div class="ba-before"><img src="/assets/nanob-sample-8.jpg" alt="Single image before combining" /></div>
+            <span class="badge badge-orig">BEFORE</span><span class="badge badge-edit ba-badge-r">AFTER</span>
+            <div class="ba-handle">↔</div>
+          </div>
+          <div class="frow-text">
+            <span class="typed-pill">✦ COMBINE &amp; STITCH</span>
+            <h3>Merge photos and stitch long screenshots in seconds</h3>
+            <ul><li>Side-by-side, grid or vertical layouts with smart overlap removal.</li><li>Free forever, no sign-up, files stay on your device.</li></ul>
+            <a href="/combine-images/">Open Combine Images →</a>
+          </div>
+        </div>
+      </section>
+      <script>
+      document.querySelectorAll('[data-ba]').forEach(function(box){
+        var before=box.querySelector('.ba-before'),handle=box.querySelector('.ba-handle');
+        function set(x){var r=box.getBoundingClientRect();var pct=Math.max(2,Math.min(98,(x-r.left)/r.width*100));
+          before.style.clipPath='inset(0 '+(100-pct)+'% 0 0)';handle.style.left=pct+'%';}
+        var drag=false;
+        box.addEventListener('pointerdown',function(e){drag=true;set(e.clientX);box.setPointerCapture(e.pointerId);});
+        box.addEventListener('pointermove',function(e){if(drag)set(e.clientX);});
+        box.addEventListener('pointerup',function(){drag=false;});
+      });
       </script>
 
       <section class="block" id="examples">
